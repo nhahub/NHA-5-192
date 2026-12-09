@@ -1,0 +1,110 @@
+﻿@* @using Travel_booking_site.BLL.ModelVM.Account
+@model EditProfileVM
+
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow-sm p-4 rounded-3">
+
+        <h3 class="fw-bold mb-4">Edit Profile</h3>
+
+        <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3 text-center">
+                <img src="@(!string.IsNullOrEmpty(Model.CurrentProfileImage) ? Url.Content($"~/Files/{Model.ProfileImage}") : Url.Content("~/images/default-avatar.png"))"
+                     class="rounded-circle mb-3" width="120" height="120" />
+                <input type="file" name="ProfileImageFile" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Country" class="form-label"></label>
+                <input asp-for="Country" class="form-control" />
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Save Changes</button>
+            <a asp-action="Profile" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@
+
+
+
+@using Travel_booking_site.BLL.ModelVM.Account
+@model EditProfileVM
+
+@{
+    ViewData["Title"] = "Edit Profile";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow-sm p-4 rounded-3">
+
+        <h3 class="fw-bold mb-4">Edit Profile</h3>
+
+        <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3 text-center">
+
+                <img src="@(
+                     !string.IsNullOrEmpty(Model.CurrentProfileImage)
+                     ? Url.Content($"~/Files/ProfileImages/{Model.CurrentProfileImage}")
+                     : Url.Content("~/images/default-avatar.png")
+                                                                                                                                        )"
+                     class="rounded-circle mb-3"
+                     width="120"
+                     height="120" />
+
+                <input asp-for="ProfileImage" type="file" class="form-control" />
+                <span asp-validation-for="ProfileImage" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Country" class="form-label"></label>
+                <input asp-for="Country" class="form-control" />
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Save Changes</button>
+            <a asp-action="Profile" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,29 @@
+﻿@model Tuple<string, string>
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4 current">Contact Us</h2>
+
+    <form class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input type="text" value="@Model.Item1" class="form-control" placeholder="Your Name">
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" value="@Model.Item2" placeholder="Your Email">
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4" placeholder="Write your message"></textarea>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-primary px-4">Send</button>
+        </div>
+    </form>
+</div>

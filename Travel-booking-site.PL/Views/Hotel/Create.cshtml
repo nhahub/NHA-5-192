@@ -1,0 +1,44 @@
+﻿@model CreateHotelVM
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" asp-controller="Hotel" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input asp-for="Name" type="text" class="form-control" id="name">
+                <span class="text-danger" asp-validation-for="Name"></span>
+            </div>
+            <div class="mb-3">
+                <label for="City" class="form-label">City</label>
+                <input asp-for="City" type="text" class="form-control" id="City">
+                <span class="text-danger" asp-validation-for="City"></span>
+
+            </div>
+            <div class="mb-3">
+                <label for="Address" class="form-label">Address</label>
+                <input asp-for="Address" type="text" class="form-control" id="Address">
+                <span class="text-danger" asp-validation-for="Address"></span>
+
+            </div>
+            <div class="mb-3">
+                <label for="Description" class="form-label">Description</label>
+                <input asp-for="Description" type="text" class="form-control" id="Description">
+                <span class="text-danger" asp-validation-for="Description"></span>
+
+            </div>
+            <div class="mb-3">
+                <label for="StarRating" class="form-label">StarRating</label>
+                <input asp-for="StarRating" type="number" max="5" min="1" class="form-control" id="StarRating">
+                <span class="text-danger" asp-validation-for="StarRating"></span>
+
+            </div>
+
+
+            <div class="mb-3">
+                <label for="Image" class="form-label">Profile</label>
+                <input asp-for="Image" type="file" class="form-control" id="Image">
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+        </form>
+    </div>
+</div>

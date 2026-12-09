@@ -1,0 +1,106 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Booking
+@model GetBookingVM
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white rounded-top-4">
+                    <h4 class="mb-0">
+                        <i class="bi bi-receipt"></i> Booking Details
+                    </h4>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <!-- Status -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="badge
+                            @(Model.BookingStatus.ToString() == "Confirmed" ? "bg-success" :
+                                                                                                                                                                                                                                                Model.BookingStatus.ToString() == "Pending" ? "bg-warning text-dark" :
+                                                                                                                                                                                                                  "bg-danger") fs-6">
+                            @Model.BookingStatus
+                        </span>
+
+                        <small class="text-muted">
+                            Booking ID: #@Model.Id
+                        </small>
+                    </div>
+
+                    <hr />
+
+                    <!-- Hotel & Room -->
+                    <div class="mb-3">
+                        <h5 class="fw-bold">@Model.HotelName</h5>
+                        <p class="text-muted mb-1">
+                            <i class="bi bi-door-open"></i> @Model.RoomName
+                        </p>
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Check-in</strong>
+                            <p>@Model.CheckIn?.ToString("dd MMM yyyy")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Check-out</strong>
+                            <p>@Model.CheckOut?.ToString("dd MMM yyyy")</p>
+                        </div>
+                    </div>
+
+                    <!-- Pricing -->
+                    <div class="bg-light rounded-3 p-3 mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>Price / Night</span>
+                            <span>@Model.TotalPrice?.ToString("C")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between fw-bold mt-2">
+                            <span>Total</span>
+                            <span>@Model.TotalPrice?.ToString("C")</span>
+                        </div>
+                    </div>
+
+                    <!-- Created -->
+                    <p class="text-muted small">
+                        Booked on: @Model.CreatedOn?.ToString("dd MMM yyyy - hh:mm tt")
+                    </p>
+
+                </div>
+
+                <!-- Footer -->
+                @if (User.IsInRole("Customer"))
+                {
+                    <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                        <a asp-action="Contact" asp-controller="Home" class="btn btn-outline-secondary">
+                            <i class="bi bi-chat"></i> Contact Support
+                        </a>
+
+                        @if (Model.BookingStatus.ToString() == "Confirmed")
+                        {
+                            <form asp-action="CancelBooking"
+                                  asp-controller="Booking"
+                                  asp-route-bookingId="@Model.Id"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-outline-danger"
+                                        onclick="return confirm('Are you sure you want to cancel this booking?');">
+                                    <i class="bi bi-x-circle"></i> Cancel Booking
+                                </button>
+                            </form>
+                        }
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>

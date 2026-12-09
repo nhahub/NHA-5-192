@@ -1,0 +1,50 @@
+
+**/.vs/
+**/bin/
+**/obj/
+**/node_modules/
+.git/
+.gitignore
+.vscode/
+**/TestResults/
+*.user
+*.suo
+Dockerfile*
+docker-compose*
+
+
+# IDE files
+.idea/
+**/.idea/
+
+# Local environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+**/appsettings.Development.json
+**/secrets*.json
+**/secrets/
+
+# Local cloud credentials
+.aws/
+# Local build and publish artifacts
+publish/
+**/publish/
+artifacts/
+**/artifacts/
+coverage/
+**/coverage/
+
+# Terraform local files and state
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Certificates and private keys
+*.pem
+*.key
+*.pfx
+*.p12

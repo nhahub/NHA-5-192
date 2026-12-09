@@ -1,0 +1,438 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container">
+    <!-- Hero / Search Bar -->
+    <div class="hero-section text-center my-5">
+        <h1>Find Your Perfect Hotel</h1>
+        <form asp-action="Search" asp-controller="Customer" method="post" class="row g-2 justify-content-center mt-3">
+
+            <div class="col-md-3">
+                <input class="form-control" type="text" placeholder="Location" name="Location" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="visually-hidden">Check In</label>
+                <input class="form-control" type="date" name="CheckInDate" required />
+            </div>
+
+            <div class="col-md-2">
+                <label class="visually-hidden">Check Out</label>
+                <input class="form-control" type="date" name="CheckOutDate" required />
+            </div>
+
+            <div class="col-md-2">
+                <select class="form-select" name="NumberOfOccupants">
+                    <option value="1">1 adult</option>
+                    <option value="2">2 adults</option>
+                    <option value="3">3 adults</option>
+                    <option value="4">4 adults</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Featured Hotels -->
+    <h3>Featured Hotels</h3>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img class="card-img-top" src="~/images/hotel1.jpg" alt="Hotel">
+                <div class="card-body">
+                    <h5 class="card-title">Grand Lakeview</h5>
+                    <p>$150 per night</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img class="card-img-top" src="~/images/hotel2.jpg" alt="Hotel">
+                <div class="card-body">
+                    <h5 class="card-title">Oceanview Resort</h5>
+                    <p>$200 per night</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img class="card-img-top" src="~/images/hotel3.jpg" alt="Hotel">
+                <div class="card-body">
+                    <h5 class="card-title">Mountain Escape</h5>
+                    <p>$175 per night</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* 
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        /* Landing page specific styles */
+
+        /* Hero Section */
+        .hero {
+            background: url('/Content/Images/landing-hero.jpg') no-repeat center center;
+            background-size: cover;
+            height: 80vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 3rem;
+                font-weight: 700;
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+                text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+            }
+
+        .search-bar {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+            .search-bar input, .search-bar select {
+                flex: 1;
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid #ddd;
+            }
+
+            .search-bar button {
+                background: #006ce4;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                font-weight: 500;
+            }
+
+                .search-bar button:hover {
+                    background: #0050b3;
+                }
+
+        /* Popular Destinations */
+        .destinations {
+            padding: 60px 0;
+            background: #f8f9fc;
+        }
+
+            .destinations h2 {
+                text-align: center;
+                color: #006ce4;
+                margin-bottom: 40px;
+            }
+
+        .dest-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+            .dest-card img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .dest-card:hover {
+                transform: scale(1.05);
+            }
+
+        /* Featured Hotels */
+        .hotels {
+            padding: 60px 0;
+        }
+
+            .hotels h2 {
+                text-align: center;
+                color: #006ce4;
+                margin-bottom: 40px;
+            }
+
+        .hotel-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+            .hotel-card img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .hotel-card:hover {
+                transform: scale(1.05);
+            }
+    </style>
+}
+
+<!-- Hero Section -->
+<div class="hero">
+    <div>
+        <h1>Find Your Perfect Stay</h1>
+        <p>Book hotels, tours, and experiences all in one place.</p>
+
+        <form class="search-bar">
+            <input type="text" placeholder="Destination, city, or hotel">
+            <input type="date" placeholder="Check-in">
+            <input type="date" placeholder="Check-out">
+            <select>
+                <option selected>Guests</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+            </select>
+            <button type="submit"><i class="bi bi-search"></i> Search</button>
+        </form>
+    </div>
+</div>
+
+<!-- Popular Destinations -->
+<section class="destinations">
+    <div class="container">
+        <h2>Popular Destinations</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="dest-card">
+                    <img src="/Content/Images/dest1.jpg" alt="Paris">
+                    <div class="p-3">
+                        <h5>Paris</h5>
+                        <p>France</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dest-card">
+                    <img src="/Content/Images/dest2.jpg" alt="New York">
+                    <div class="p-3">
+                        <h5>New York</h5>
+                        <p>USA</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dest-card">
+                    <img src="/Content/Images/dest3.jpg" alt="Tokyo">
+                    <div class="p-3">
+                        <h5>Tokyo</h5>
+                        <p>Japan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Hotels -->
+<section class="hotels">
+    <div class="container">
+        <h2>Featured Hotels</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="hotel-card">
+                    <img src="/Content/Images/hotel1.jpg" alt="Hotel">
+                    <div class="p-3">
+                        <h5>Grand Hotel</h5>
+                        <p>Paris, France</p>
+                        <p><strong>$120/night</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="hotel-card">
+                    <img src="/Content/Images/hotel2.jpg" alt="Hotel">
+                    <div class="p-3">
+                        <h5>City Lights Hotel</h5>
+                        <p>New York, USA</p>
+                        <p><strong>$200/night</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="hotel-card">
+                    <img src="/Content/Images/hotel3.jpg" alt="Hotel">
+                    <div class="p-3">
+                        <h5>Shinjuku Inn</h5>
+                        <p>Tokyo, Japan</p>
+                        <p><strong>$150/night</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    
+
+@* 
+
+
+
+
+
+
+
+
+
+
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        .hero {
+            background: url('/Content/Images/landing-hero.jpg') no-repeat center center;
+            background-size: cover;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 3rem;
+                font-weight: 700;
+                text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+                text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+            }
+
+        .search-bar {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+            .search-bar input, .search-bar select {
+                flex: 1;
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid #ddd;
+            }
+
+            .search-bar button {
+                background: #006ce4;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                font-weight: 500;
+            }
+
+                .search-bar button:hover {
+                    background: #0050b3;
+                }
+
+        .destinations, .hotels {
+            padding: 60px 0;
+        }
+
+            .destinations h2, .hotels h2 {
+                text-align: center;
+                color: #006ce4;
+                margin-bottom: 40px;
+            }
+
+        .dest-card, .hotel-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+            .dest-card img, .hotel-card img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .dest-card:hover, .hotel-card:hover {
+                transform: scale(1.05);
+            }
+    </style>
+}
+
+<!-- Hero -->
+<div class="hero">
+    <div>
+        <h1>Find Your Perfect Stay</h1>
+        <p>Book hotels, tours, and experiences all in one place.</p>
+        <form class="search-bar">
+            <input type="text" placeholder="Destination, city, or hotel">
+            <input type="date" placeholder="Check-in">
+            <input type="date" placeholder="Check-out">
+            <select>
+                <option selected>Guests</option>
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+            </select>
+            <button type="submit"><i class="bi bi-search"></i> Search</button>
+        </form>
+    </div>
+</div>
+
+<!-- Popular Destinations -->
+<section class="destinations">
+    <div class="container">
+        <h2>Popular Destinations</h2>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="dest-card"><img src="/Content/Images/dest1.jpg" alt=""><div class="p-3"><h5>Paris</h5><p>France</p></div></div></div>
+            <div class="col-md-4"><div class="dest-card"><img src="/Content/Images/dest2.jpg" alt=""><div class="p-3"><h5>New York</h5><p>USA</p></div></div></div>
+            <div class="col-md-4"><div class="dest-card"><img src="/Content/Images/dest3.jpg" alt=""><div class="p-3"><h5>Tokyo</h5><p>Japan</p></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Hotels -->
+<section class="hotels">
+    <div class="container">
+        <h2>Featured Hotels</h2>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="hotel-card"><img src="/Content/Images/hotel1.jpg" alt=""><div class="p-3"><h5>Grand Hotel</h5><p>Paris, France</p><p><strong>$120/night</strong></p></div></div></div>
+            <div class="col-md-4"><div class="hotel-card"><img src="/Content/Images/hotel2.jpg" alt=""><div class="p-3"><h5>City Lights Hotel</h5><p>New York, USA</p><p><strong>$200/night</strong></p></div></div></div>
+            <div class="col-md-4"><div class="hotel-card"><img src="/Content/Images/hotel3.jpg" alt=""><div class="p-3"><h5>Shinjuku Inn</h5><p>Tokyo, Japan</p><p><strong>$150/night</strong></p></div></div></div>
+        </div>
+    </div>
+</section> *@

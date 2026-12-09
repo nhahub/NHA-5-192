@@ -1,0 +1,73 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Hotel
+@model Demo.BLL.ModelVM.ResponseResult.Response<List<OwnerDashboardVM>>
+
+@{
+    ViewData["Title"] = "Owner Dashboard";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+            <p class="text-muted">Overview of your hotel occupancy</p>
+        </div>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Add New Hotel
+        </a>
+    </div>
+
+    @if (Model.IsHaveErrorOrNo || !Model.result.Any())
+    {
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-building display-4 mb-3"></i>
+            <h4>No Hotels Found</h4>
+            <p>You haven't listed any hotels yet.</p>
+            <a asp-action="Create" class="btn btn-primary mt-2">Get Started</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model.result)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                            <h5 class="card-title fw-bold mb-0">@item.HotelName</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="display-6 fw-bold text-dark">@item.BookedRooms</span>
+                                <span class="text-muted">booked / @item.TotalRooms total</span>
+                            </div>
+
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-primary"
+                                     role="progressbar"
+                                     style="width: @item.OccupancyRate%"
+                                     aria-valuenow="@item.OccupancyRate"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+                            <div class="mt-2 d-flex justify-content-between text-muted small">
+                                <span>Occupancy: @item.OccupancyRate%</span>
+                                <span>Available: @item.AvailableRooms</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light border-top-0 d-flex justify-content-between">
+                            <a asp-controller="Room" asp-action="GetRoomsByOwnerId" asp-route-hotelId="@item.HotelId" class="btn btn-sm btn-outline-primary">
+                                Manage Rooms
+                            </a>
+                            <a asp-controller="Hotel" asp-action="Details" asp-route-id="@item.HotelId" class="btn btn-sm btn-link text-decoration-none">
+                                View Details <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

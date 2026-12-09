@@ -1,0 +1,84 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Customer
+@model List<RoomSearchResultVM>
+
+@{
+    ViewData["Title"] = "Search Results";
+
+    // FIX: Rename 'Model' to 'searchCriteria' to avoid conflict with the page's @model
+    // Make sure your Controller sets ViewBag.SearchModel before returning the view
+    var searchCriteria = ViewBag.SearchModel as RoomSearchVM;
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Available Rooms</h2>
+
+            @if (searchCriteria != null)
+            {
+                <p class="text-muted">
+                    Showing results for <strong>@(string.IsNullOrEmpty(searchCriteria.Location) ? "All Locations" : searchCriteria.Location)</strong>
+
+                    @if (searchCriteria.CheckInDate.HasValue && searchCriteria.CheckOutDate.HasValue)
+                    {
+                        <span>(@searchCriteria.CheckInDate.Value.ToShortDateString() - @searchCriteria.CheckOutDate.Value.ToShortDateString())</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-info text-dark">Flexible Dates</span>
+                    }
+
+                    for @searchCriteria.NumberOfOccupants guest(s).
+                </p>
+            }
+        </div>
+        <a asp-action="Index" asp-controller="Customer" class="btn btn-outline-secondary">New Search</a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var room in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@room.ImageURL" class="card-img-top" alt="@room.RoomName"
+                             style="height: 200px; object-fit: cover;"
+                             onerror="this.src='https://via.placeholder.co/400x200?text=No+Image'" />
+
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="card-title">@room.HotelName</h5>
+                                <span class="badge bg-warning text-dark align-self-start">
+                                    @room.HotelRating ★
+                                </span>
+                            </div>
+                            <h6 class="card-subtitle mb-2 text-muted">@room.City</h6>
+                            <p class="card-text">@room.RoomName</p>
+
+                            <hr />
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0">$@room.PricePerNight <small class="text-muted">/ night</small></span>
+                                <span class="text-muted small"><i class="bi bi-people"></i> Cap: @room.Capacity</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-white border-top-0">
+                            @* You likely need to pass the RoomID or HotelID here *@
+                            <a href="#" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h3 class="text-muted">No rooms found</h3>
+            <p>We couldn't find any rooms matching your criteria. Try changing dates or location.</p>
+            <a asp-action="Index" asp-controller="Customer" class="btn btn-primary mt-3">Search Again</a>
+        </div>
+    }
+</div>

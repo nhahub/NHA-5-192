@@ -1,0 +1,3630 @@
+{
+  "version": 4,
+  "terraform_version": "1.17.2",
+  "serial": 29,
+  "lineage": "5ef6bd24-c08e-08cf-baee-9cac70c2aeff",
+  "outputs": {
+    "alb_dns_name": {
+      "value": "travel-booking-staging-alb-710467191.eu-north-1.elb.amazonaws.com",
+      "type": "string"
+    },
+    "application_url": {
+      "value": "https://bookingdotcomasp.duckdns.org",
+      "type": "string"
+    },
+    "aws_account_id": {
+      "value": "517849713996",
+      "type": "string"
+    },
+    "aws_region": {
+      "value": "eu-north-1",
+      "type": "string"
+    },
+    "dataprotection_bucket_name": {
+      "value": "travel-booking-dp-517849713996-f159c6a1",
+      "type": "string"
+    },
+    "ecr_repository_url": {
+      "value": "517849713996.dkr.ecr.eu-north-1.amazonaws.com/travel-booking/staging",
+      "type": "string"
+    },
+    "ecs_cluster_name": {
+      "value": "travel-booking-staging-cluster",
+      "type": "string"
+    },
+    "ecs_service_name": {
+      "value": "travel-booking-staging-service",
+      "type": "string"
+    },
+    "jenkins_deployment_policy_arn": {
+      "value": "arn:aws:iam::517849713996:policy/travel-booking-staging-jenkins-deploy",
+      "type": "string"
+    },
+    "private_app_subnet_ids": {
+      "value": [
+        "subnet-0611da35893d237ca",
+        "subnet-0cab627af1c2cec5e"
+      ],
+      "type": [
+        "tuple",
+        [
+          "string",
+          "string"
+        ]
+      ]
+    },
+    "private_db_subnet_ids": {
+      "value": [
+        "subnet-090aa808a5c25aed1",
+        "subnet-0aad0df5f6d44627e"
+      ],
+      "type": [
+        "tuple",
+        [
+          "string",
+          "string"
+        ]
+      ]
+    },
+    "public_subnet_ids": {
+      "value": [
+        "subnet-0f2d63bd55c34debb",
+        "subnet-0ff33b7645d2b269b"
+      ],
+      "type": [
+        "tuple",
+        [
+          "string",
+          "string"
+        ]
+      ]
+    },
+    "rds_endpoint": {
+      "value": "travel-booking-staging-sqlserver.ct4e8i8cys5m.eu-north-1.rds.amazonaws.com",
+      "type": "string"
+    },
+    "rds_master_secret_arn": {
+      "value": "arn:aws:secretsmanager:eu-north-1:517849713996:secret:rds!db-c4c7cccf-e167-4569-af0e-fb521e4f84c6-isl6RF",
+      "type": "string",
+      "sensitive": true
+    },
+    "rds_port": {
+      "value": 1433,
+      "type": "number"
+    },
+    "target_group_arn": {
+      "value": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1",
+      "type": "string"
+    },
+    "uploads_bucket_name": {
+      "value": "travel-booking-uploads-517849713996-f159c6a1",
+      "type": "string"
+    },
+    "vpc_id": {
+      "value": "vpc-088e6c352f4a2645e",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "aws_availability_zones",
+      "name": "available",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "all_availability_zones": null,
+            "exclude_names": null,
+            "exclude_zone_ids": null,
+            "filter": null,
+            "group_names": [
+              "eu-north-1-zg-1"
+            ],
+            "id": "eu-north-1",
+            "names": [
+              "eu-north-1a",
+              "eu-north-1b",
+              "eu-north-1c"
+            ],
+            "region": "eu-north-1",
+            "state": "available",
+            "timeouts": null,
+            "zone_ids": [
+              "eun1-az1",
+              "eun1-az2",
+              "eun1-az3"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "account_id": "517849713996",
+            "arn": "arn:aws:iam::517849713996:user/Youssef",
+            "id": "517849713996",
+            "user_id": "AIDAXRER7RVGAD267BODS"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_region",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "Europe (Stockholm)",
+            "endpoint": "ec2.eu-north-1.amazonaws.com",
+            "id": "eu-north-1",
+            "name": "eu-north-1",
+            "region": "eu-north-1"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_ssm_parameter",
+      "name": "al2023_ami",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ssm:eu-north-1::parameter/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64",
+            "id": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64",
+            "insecure_value": "ami-083dedce92603a2ad",
+            "name": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64",
+            "region": "eu-north-1",
+            "type": "String",
+            "value": "ami-083dedce92603a2ad",
+            "version": 206,
+            "with_decryption": true
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "value"
+              }
+            ]
+          ],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:logs:eu-north-1:517849713996:log-group:/aws/ecs/travel-booking-staging",
+            "deletion_protection_enabled": false,
+            "id": "/aws/ecs/travel-booking-staging",
+            "kms_key_id": "",
+            "log_group_class": "STANDARD",
+            "name": "/aws/ecs/travel-booking-staging",
+            "name_prefix": "",
+            "region": "eu-north-1",
+            "retention_in_days": 14,
+            "skip_destroy": false,
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "/aws/ecs/travel-booking-staging",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "address": "travel-booking-staging-sqlserver.ct4e8i8cys5m.eu-north-1.rds.amazonaws.com",
+            "allocated_storage": 20,
+            "allow_major_version_upgrade": true,
+            "apply_immediately": true,
+            "arn": "arn:aws:rds:eu-north-1:517849713996:db:travel-booking-staging-sqlserver",
+            "auto_minor_version_upgrade": true,
+            "availability_zone": "eu-north-1b",
+            "backup_retention_period": 0,
+            "backup_target": "region",
+            "backup_window": "04:20-04:50",
+            "blue_green_update": [],
+            "ca_cert_identifier": "rds-ca-rsa2048-g1",
+            "character_set_name": "SQL_Latin1_General_CP1_CI_AS",
+            "copy_tags_to_snapshot": true,
+            "custom_iam_instance_profile": "",
+            "customer_owned_ip_enabled": false,
+            "database_insights_mode": "standard",
+            "db_name": "",
+            "db_subnet_group_name": "travel-booking-staging-db-subnets",
+            "dedicated_log_volume": false,
+            "delete_automated_backups": true,
+            "deletion_protection": false,
+            "domain": "",
+            "domain_auth_secret_arn": "",
+            "domain_dns_ips": [],
+            "domain_fqdn": "",
+            "domain_iam_role_name": "",
+            "domain_ou": "",
+            "enabled_cloudwatch_logs_exports": [],
+            "endpoint": "travel-booking-staging-sqlserver.ct4e8i8cys5m.eu-north-1.rds.amazonaws.com:1433",
+            "engine": "sqlserver-ex",
+            "engine_lifecycle_support": "",
+            "engine_version": "16.00.4305.5.v1",
+            "engine_version_actual": "16.00.4305.5.v1",
+            "final_snapshot_identifier": null,
+            "hosted_zone_id": "Z3MPDEQW7KHUGY",
+            "iam_database_authentication_enabled": false,
+            "id": "db-R5FBQQ4U4UXIQ4GYO3VR2A454Y",
+            "identifier": "travel-booking-staging-sqlserver",
+            "identifier_prefix": "",
+            "instance_class": "db.t3.micro",
+            "iops": 0,
+            "kms_key_id": "arn:aws:kms:eu-north-1:517849713996:key/6effe6ce-bfc4-4d70-b3fe-1feafe11e225",
+            "latest_restorable_time": "",
+            "license_model": "license-included",
+            "listener_endpoint": [],
+            "maintenance_window": "wed:05:06-wed:05:36",
+            "manage_master_user_password": true,
+            "master_user_secret": [
+              {
+                "kms_key_id": "arn:aws:kms:eu-north-1:517849713996:key/96f99d13-445b-4606-a2ee-d5d0e156614e",
+                "secret_arn": "arn:aws:secretsmanager:eu-north-1:517849713996:secret:rds!db-c4c7cccf-e167-4569-af0e-fb521e4f84c6-isl6RF",
+                "secret_status": "active"
+              }
+            ],
+            "master_user_secret_kms_key_id": null,
+            "max_allocated_storage": 0,
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "",
+            "multi_az": false,
+            "multi_tenant": false,
+            "nchar_character_set_name": "",
+            "network_type": "IPV4",
+            "option_group_name": "travel-booking-staging-sqlserver-restore-2022",
+            "parameter_group_name": "default.sqlserver-ex-16.0",
+            "password": null,
+            "password_wo": null,
+            "password_wo_version": null,
+            "performance_insights_enabled": false,
+            "performance_insights_kms_key_id": "",
+            "performance_insights_retention_period": 0,
+            "port": 1433,
+            "publicly_accessible": false,
+            "region": "eu-north-1",
+            "replica_mode": "",
+            "replicas": [],
+            "replicate_source_db": "",
+            "replicate_source_db_cluster": null,
+            "resource_id": "db-R5FBQQ4U4UXIQ4GYO3VR2A454Y",
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "skip_final_snapshot": true,
+            "snapshot_identifier": null,
+            "status": "available",
+            "storage_encrypted": true,
+            "storage_throughput": 0,
+            "storage_type": "gp2",
+            "tags": {
+              "Name": "travel-booking-staging-sqlserver"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-sqlserver",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "timezone": "",
+            "upgrade_rollout_order": "second",
+            "upgrade_storage_config": null,
+            "username": "tbadmin",
+            "vpc_security_group_ids": [
+              "sg-0913fc6d3f77fd5f2"
+            ],
+            "warning_event_categories": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "password_wo"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "identifier": "travel-booking-staging-sqlserver",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInVwZGF0ZSI6NDgwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "aws_db_option_group.sqlserver_restore",
+            "aws_db_subnet_group.main",
+            "aws_iam_role.rds_s3_restore",
+            "aws_security_group.db",
+            "aws_subnet.db",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_db_option_group",
+      "name": "sqlserver_restore",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:rds:eu-north-1:517849713996:og:travel-booking-staging-sqlserver-restore-2022",
+            "engine_name": "sqlserver-ex",
+            "id": "travel-booking-staging-sqlserver-restore-2022",
+            "major_engine_version": "16.00",
+            "name": "travel-booking-staging-sqlserver-restore-2022",
+            "name_prefix": "",
+            "option": [
+              {
+                "db_security_group_memberships": [],
+                "option_name": "SQLSERVER_BACKUP_RESTORE",
+                "option_settings": [
+                  {
+                    "name": "IAM_ROLE_ARN",
+                    "value": "arn:aws:iam::517849713996:role/travel-booking-staging-rds-s3-restore"
+                  }
+                ],
+                "port": 0,
+                "version": "",
+                "vpc_security_group_memberships": []
+              }
+            ],
+            "option_group_description": "SQL Server 2022 native S3 backup and restore",
+            "region": "eu-north-1",
+            "skip_destroy": false,
+            "tags": {
+              "Name": "travel-booking-staging-sqlserver-restore-2022"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-sqlserver-restore-2022",
+              "Project": "travel-booking"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjo5MDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "aws_iam_role.rds_s3_restore"
+          ],
+          "create_before_destroy": true
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_db_subnet_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:rds:eu-north-1:517849713996:subgrp:travel-booking-staging-db-subnets",
+            "description": "Managed by Terraform",
+            "id": "travel-booking-staging-db-subnets",
+            "name": "travel-booking-staging-db-subnets",
+            "name_prefix": "",
+            "region": "eu-north-1",
+            "subnet_ids": [
+              "subnet-090aa808a5c25aed1",
+              "subnet-0aad0df5f6d44627e"
+            ],
+            "supported_network_types": [
+              "IPV4"
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-db-subnets"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-db-subnets",
+              "Project": "travel-booking"
+            },
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-db-subnets",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_subnet.db",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecr_lifecycle_policy",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "travel-booking/staging",
+            "policy": "{\"rules\":[{\"action\":{\"type\":\"expire\"},\"description\":\"Keep the newest 30 images\",\"rulePriority\":1,\"selection\":{\"countNumber\":30,\"countType\":\"imageCountMoreThan\",\"tagStatus\":\"any\"}}]}",
+            "region": "eu-north-1",
+            "registry_id": "517849713996",
+            "repository": "travel-booking/staging"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "region": "eu-north-1",
+            "repository": "travel-booking/staging"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_ecr_repository.app"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecr_repository",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecr:eu-north-1:517849713996:repository/travel-booking/staging",
+            "encryption_configuration": [
+              {
+                "encryption_type": "AES256",
+                "kms_key": ""
+              }
+            ],
+            "force_delete": null,
+            "id": "travel-booking/staging",
+            "image_scanning_configuration": [
+              {
+                "scan_on_push": true
+              }
+            ],
+            "image_tag_mutability": "IMMUTABLE",
+            "image_tag_mutability_exclusion_filter": [],
+            "name": "travel-booking/staging",
+            "region": "eu-north-1",
+            "registry_id": "517849713996",
+            "repository_url": "517849713996.dkr.ecr.eu-north-1.amazonaws.com/travel-booking/staging",
+            "tags": {
+              "Name": "travel-booking-staging-ecr"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-ecr",
+              "Project": "travel-booking"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking/staging",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_cluster",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ecs:eu-north-1:517849713996:cluster/travel-booking-staging-cluster",
+            "configuration": [],
+            "id": "arn:aws:ecs:eu-north-1:517849713996:cluster/travel-booking-staging-cluster",
+            "name": "travel-booking-staging-cluster",
+            "region": "eu-north-1",
+            "service_connect_defaults": [],
+            "setting": [
+              {
+                "name": "containerInsights",
+                "value": "enabled"
+              }
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-cluster"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-cluster",
+              "Project": "travel-booking"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-cluster",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "alarms": [],
+            "arn": "arn:aws:ecs:eu-north-1:517849713996:service/travel-booking-staging-cluster/travel-booking-staging-service",
+            "availability_zone_rebalancing": "ENABLED",
+            "capacity_provider_strategy": [],
+            "cluster": "arn:aws:ecs:eu-north-1:517849713996:cluster/travel-booking-staging-cluster",
+            "deployment_circuit_breaker": [
+              {
+                "enable": true,
+                "rollback": true
+              }
+            ],
+            "deployment_configuration": [
+              {
+                "bake_time_in_minutes": "0",
+                "canary_configuration": [],
+                "lifecycle_hook": [],
+                "linear_configuration": [],
+                "strategy": "ROLLING"
+              }
+            ],
+            "deployment_controller": [
+              {
+                "type": "ECS"
+              }
+            ],
+            "deployment_maximum_percent": 200,
+            "deployment_minimum_healthy_percent": 100,
+            "desired_count": 1,
+            "enable_ecs_managed_tags": false,
+            "enable_execute_command": false,
+            "force_delete": null,
+            "force_new_deployment": null,
+            "health_check_grace_period_seconds": 90,
+            "iam_role": "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+            "id": "arn:aws:ecs:eu-north-1:517849713996:service/travel-booking-staging-cluster/travel-booking-staging-service",
+            "launch_type": "FARGATE",
+            "load_balancer": [
+              {
+                "advanced_configuration": [],
+                "container_name": "travel-booking",
+                "container_port": 8080,
+                "elb_name": "",
+                "target_group_arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1"
+              }
+            ],
+            "name": "travel-booking-staging-service",
+            "network_configuration": [
+              {
+                "assign_public_ip": false,
+                "security_groups": [
+                  "sg-05c766a08224512d3"
+                ],
+                "subnets": [
+                  "subnet-0611da35893d237ca",
+                  "subnet-0cab627af1c2cec5e"
+                ]
+              }
+            ],
+            "ordered_placement_strategy": [],
+            "placement_constraints": [],
+            "platform_version": "LATEST",
+            "propagate_tags": "NONE",
+            "region": "eu-north-1",
+            "scheduling_strategy": "REPLICA",
+            "service_connect_configuration": [],
+            "service_registries": [],
+            "sigint_rollback": null,
+            "tags": {
+              "Name": "travel-booking-staging-service"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-service",
+              "Project": "travel-booking"
+            },
+            "task_definition": "arn:aws:ecs:eu-north-1:517849713996:task-definition/travel-booking-staging-task:3",
+            "timeouts": null,
+            "triggers": {},
+            "volume_configuration": [],
+            "vpc_lattice_configurations": [],
+            "wait_for_steady_state": false
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "cluster": "arn:aws:ecs:eu-north-1:517849713996:cluster/travel-booking-staging-cluster",
+            "name": "travel-booking-staging-service",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ecs:eu-north-1:517849713996:task-definition/travel-booking-staging-task:3",
+            "arn_without_revision": "arn:aws:ecs:eu-north-1:517849713996:task-definition/travel-booking-staging-task",
+            "container_definitions": "[{\"environment\":[{\"name\":\"ASPNETCORE_ENVIRONMENT\",\"value\":\"Staging\"},{\"name\":\"ASPNETCORE_URLS\",\"value\":\"http://+:8080\"},{\"name\":\"AWS_REGION\",\"value\":\"eu-north-1\"},{\"name\":\"DATA_PROTECTION_BUCKET\",\"value\":\"travel-booking-dp-517849713996-f159c6a1\"},{\"name\":\"DATA_PROTECTION_S3_PREFIX\",\"value\":\"dataprotection-keys/\"},{\"name\":\"UPLOADS_BUCKET\",\"value\":\"travel-booking-uploads-517849713996-f159c6a1\"}],\"essential\":true,\"image\":\"517849713996.dkr.ecr.eu-north-1.amazonaws.com/travel-booking/staging:20261127T013236Z\",\"logConfiguration\":{\"logDriver\":\"awslogs\",\"options\":{\"awslogs-group\":\"/aws/ecs/travel-booking-staging\",\"awslogs-region\":\"eu-north-1\",\"awslogs-stream-prefix\":\"app\"}},\"mountPoints\":[],\"name\":\"travel-booking\",\"portMappings\":[{\"containerPort\":8080,\"hostPort\":8080,\"protocol\":\"tcp\"}],\"secrets\":[{\"name\":\"Authentication__Google__ClientId\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/google-oauth-RI6xUy:Authentication__Google__ClientId::\"},{\"name\":\"Authentication__Google__ClientSecret\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/google-oauth-RI6xUy:Authentication__Google__ClientSecret::\"},{\"name\":\"ConnectionStrings__connStr\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/database-Y9sYfG:ConnectionStrings__connStr::\"},{\"name\":\"Email__SmtpHost\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/smtp-mqgrY4:Email__SmtpHost::\"},{\"name\":\"Email__SmtpPass\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/smtp-mqgrY4:Email__SmtpPass::\"},{\"name\":\"Email__SmtpPort\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/smtp-mqgrY4:Email__SmtpPort::\"},{\"name\":\"Email__SmtpUser\",\"valueFrom\":\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/smtp-mqgrY4:Email__SmtpUser::\"}],\"systemControls\":[],\"volumesFrom\":[]}]",
+            "cpu": "512",
+            "enable_fault_injection": false,
+            "ephemeral_storage": [],
+            "execution_role_arn": "arn:aws:iam::517849713996:role/travel-booking-staging-ecs-execution",
+            "family": "travel-booking-staging-task",
+            "id": "travel-booking-staging-task",
+            "ipc_mode": "",
+            "memory": "1024",
+            "network_mode": "awsvpc",
+            "pid_mode": "",
+            "placement_constraints": [],
+            "proxy_configuration": [],
+            "region": "eu-north-1",
+            "requires_compatibilities": [
+              "FARGATE"
+            ],
+            "revision": 3,
+            "runtime_platform": [],
+            "skip_destroy": false,
+            "tags": {
+              "Name": "travel-booking-staging-task"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-task",
+              "Project": "travel-booking"
+            },
+            "task_role_arn": "arn:aws:iam::517849713996:role/travel-booking-staging-ecs-task",
+            "track_latest": false,
+            "volume": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "family": "travel-booking-staging-task",
+            "region": "eu-north-1",
+            "revision": 3
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "aws_cloudwatch_log_group.app",
+            "aws_iam_role.ecs_execution",
+            "aws_iam_role.ecs_task",
+            "aws_s3_bucket.dataprotection",
+            "aws_s3_bucket.uploads",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "address": null,
+            "allocation_id": "eipalloc-0e4e9042e3ed265c5",
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:elastic-ip/eipalloc-0e4e9042e3ed265c5",
+            "associate_with_private_ip": null,
+            "association_id": "eipassoc-06499d7acaa2a73be",
+            "carrier_ip": "",
+            "customer_owned_ip": "",
+            "customer_owned_ipv4_pool": "",
+            "domain": "vpc",
+            "id": "eipalloc-0e4e9042e3ed265c5",
+            "instance": "",
+            "ipam_pool_id": "",
+            "network_border_group": "eu-north-1",
+            "network_interface": "eni-07ee5b388fac0bbad",
+            "private_dns": "ip-10-0-1-126.eu-north-1.compute.internal",
+            "private_ip": "10.0.1.126",
+            "ptr_record": "",
+            "public_dns": "ec2-13-62-246-219.eu-north-1.compute.amazonaws.com",
+            "public_ip": "13.62.246.219",
+            "public_ipv4_pool": "amazon",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-nat-eip"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-nat-eip",
+              "Project": "travel-booking"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "eipalloc-0e4e9042e3ed265c5",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxODAwMDAwMDAwMDAsInJlYWQiOjkwMDAwMDAwMDAwMCwidXBkYXRlIjozMDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "ssm_host",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::517849713996:instance-profile/travel-booking-staging-ssm-host",
+            "create_date": "2026-11-25T23:26:19Z",
+            "id": "travel-booking-staging-ssm-host",
+            "name": "travel-booking-staging-ssm-host",
+            "name_prefix": "",
+            "path": "/",
+            "role": "travel-booking-staging-ssm-host",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "unique_id": "AIPAXRER7RVGGYO3336GY"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-ssm-host"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ssm_host"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "jenkins_deploy",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::517849713996:policy/travel-booking-staging-jenkins-deploy",
+            "attachment_count": 0,
+            "delay_after_policy_creation_in_ms": null,
+            "description": "",
+            "id": "arn:aws:iam::517849713996:policy/travel-booking-staging-jenkins-deploy",
+            "name": "travel-booking-staging-jenkins-deploy",
+            "name_prefix": "",
+            "path": "/",
+            "policy": "{\"Statement\":[{\"Action\":[\"ecr:GetAuthorizationToken\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"ECRAuth\"},{\"Action\":[\"ecr:BatchCheckLayerAvailability\",\"ecr:CompleteLayerUpload\",\"ecr:InitiateLayerUpload\",\"ecr:PutImage\",\"ecr:UploadLayerPart\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:ecr:eu-north-1:517849713996:repository/travel-booking/staging\"],\"Sid\":\"ECRPush\"},{\"Action\":[\"ecs:DescribeClusters\",\"ecs:DescribeServices\",\"ecs:DescribeTaskDefinition\",\"ecs:DescribeTasks\",\"ecs:ListTasks\",\"ecs:RegisterTaskDefinition\",\"ecs:UpdateService\",\"ecs:RunTask\",\"ecs:StopTask\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"ECSDeploy\"},{\"Action\":[\"iam:PassRole\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:iam::517849713996:role/travel-booking-staging-ecs-execution\",\"arn:aws:iam::517849713996:role/travel-booking-staging-ecs-task\"],\"Sid\":\"PassEcsRoles\"}],\"Version\":\"2012-10-17\"}",
+            "policy_id": "ANPAXRER7RVGHMZWRF7AL",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:iam::517849713996:policy/travel-booking-staging-jenkins-deploy"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_ecr_repository.app",
+            "aws_iam_role.ecs_execution",
+            "aws_iam_role.ecs_task"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "ecs_execution",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::517849713996:role/travel-booking-staging-ecs-execution",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-11-25T01:38:41Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "travel-booking-staging-ecs-execution",
+            "inline_policy": [
+              {
+                "name": "travel-booking-staging-read-secrets",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:GetSecretValue\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/google-oauth-RI6xUy\",\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/database-Y9sYfG\",\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/smtp-mqgrY4\"]}]}"
+              }
+            ],
+            "managed_policy_arns": [
+              "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+            ],
+            "max_session_duration": 3600,
+            "name": "travel-booking-staging-ecs-execution",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "unique_id": "AROAXRER7RVGJABQKPHHM"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-ecs-execution"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "ecs_task",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::517849713996:role/travel-booking-staging-ecs-task",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-11-25T01:38:41Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "travel-booking-staging-ecs-task",
+            "inline_policy": [
+              {
+                "name": "travel-booking-staging-s3-access",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::travel-booking-uploads-517849713996-f159c6a1\",\"arn:aws:s3:::travel-booking-dp-517849713996-f159c6a1\"]},{\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::travel-booking-uploads-517849713996-f159c6a1/*\",\"arn:aws:s3:::travel-booking-dp-517849713996-f159c6a1/*\"]}]}"
+              }
+            ],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "travel-booking-staging-ecs-task",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "unique_id": "AROAXRER7RVGE6TJDFEMH"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-ecs-task"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "rds_s3_restore",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::517849713996:role/travel-booking-staging-rds-s3-restore",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"rds.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-11-26T00:00:13Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "travel-booking-staging-rds-s3-restore",
+            "inline_policy": [
+              {
+                "name": "travel-booking-staging-rds-s3-restore",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:GetBucketLocation\",\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::database-backup-2026-depi\",\"Sid\":\"AllowBucketMetadata\"},{\"Action\":[\"s3:GetObject\",\"s3:GetObjectAttributes\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::database-backup-2026-depi/*\",\"Sid\":\"AllowReadBackupFiles\"}]}"
+              }
+            ],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "travel-booking-staging-rds-s3-restore",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "unique_id": "AROAXRER7RVGCGA32A6IN"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-rds-s3-restore"
+          },
+          "private": "bnVsbA==",
+          "create_before_destroy": true
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "ssm_host",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::517849713996:role/travel-booking-staging-ssm-host",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-11-25T23:26:18Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "travel-booking-staging-ssm-host",
+            "inline_policy": [],
+            "managed_policy_arns": [
+              "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+            ],
+            "max_session_duration": 3600,
+            "name": "travel-booking-staging-ssm-host",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "unique_id": "AROAXRER7RVGD3YGCSXRI"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-ssm-host"
+          },
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "ecs_s3",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "travel-booking-staging-ecs-task:travel-booking-staging-s3-access",
+            "name": "travel-booking-staging-s3-access",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::travel-booking-uploads-517849713996-f159c6a1\",\"arn:aws:s3:::travel-booking-dp-517849713996-f159c6a1\"]},{\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::travel-booking-uploads-517849713996-f159c6a1/*\",\"arn:aws:s3:::travel-booking-dp-517849713996-f159c6a1/*\"]}]}",
+            "role": "travel-booking-staging-ecs-task"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-s3-access",
+            "role": "travel-booking-staging-ecs-task"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ecs_task",
+            "aws_s3_bucket.dataprotection",
+            "aws_s3_bucket.uploads",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "ecs_secret_read",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "travel-booking-staging-ecs-execution:travel-booking-staging-read-secrets",
+            "name": "travel-booking-staging-read-secrets",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:GetSecretValue\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/google-oauth-RI6xUy\",\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/database-Y9sYfG\",\"arn:aws:secretsmanager:eu-north-1:517849713996:secret:travel-booking/app/smtp-mqgrY4\"]}]}",
+            "role": "travel-booking-staging-ecs-execution"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-read-secrets",
+            "role": "travel-booking-staging-ecs-execution"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ecs_execution",
+            "data.aws_caller_identity.current"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "rds_s3_restore",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "travel-booking-staging-rds-s3-restore:travel-booking-staging-rds-s3-restore",
+            "name": "travel-booking-staging-rds-s3-restore",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:GetBucketLocation\",\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::database-backup-2026-depi\",\"Sid\":\"AllowBucketMetadata\"},{\"Action\":[\"s3:GetObject\",\"s3:GetObjectAttributes\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::database-backup-2026-depi/*\",\"Sid\":\"AllowReadBackupFiles\"}]}",
+            "role": "travel-booking-staging-rds-s3-restore"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "name": "travel-booking-staging-rds-s3-restore",
+            "role": "travel-booking-staging-rds-s3-restore"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.rds_s3_restore"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "ecs_execution",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "travel-booking-staging-ecs-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "role": "travel-booking-staging-ecs-execution"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+            "role": "travel-booking-staging-ecs-execution"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ecs_execution"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "ssm_host_core",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "travel-booking-staging-ssm-host/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "role": "travel-booking-staging-ssm-host"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "role": "travel-booking-staging-ssm-host"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.ssm_host"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "ssm_host",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "ami": "ami-083dedce92603a2ad",
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:instance/i-053b9dc03958bc5cb",
+            "associate_public_ip_address": false,
+            "availability_zone": "eu-north-1a",
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "open",
+                "capacity_reservation_target": []
+              }
+            ],
+            "cpu_options": [
+              {
+                "amd_sev_snp": "",
+                "core_count": 1,
+                "nested_virtualization": "",
+                "threads_per_core": 2
+              }
+            ],
+            "credit_specification": [
+              {
+                "cpu_credits": "unlimited"
+              }
+            ],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": null,
+            "enclave_options": [
+              {
+                "enabled": false
+              }
+            ],
+            "ephemeral_block_device": [],
+            "force_destroy": false,
+            "get_password_data": false,
+            "hibernation": false,
+            "host_id": "",
+            "host_resource_group_arn": null,
+            "iam_instance_profile": "travel-booking-staging-ssm-host",
+            "id": "i-053b9dc03958bc5cb",
+            "instance_initiated_shutdown_behavior": "stop",
+            "instance_lifecycle": "",
+            "instance_market_options": [],
+            "instance_state": "running",
+            "instance_type": "t3.micro",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "",
+            "launch_template": [],
+            "maintenance_options": [
+              {
+                "auto_recovery": "default"
+              }
+            ],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 2,
+                "http_tokens": "required",
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "",
+            "password_data": "",
+            "placement_group": "",
+            "placement_group_id": "",
+            "placement_partition_number": 0,
+            "primary_network_interface": [
+              {
+                "delete_on_termination": true,
+                "network_interface_id": "eni-0853fd6c2a91c0a85"
+              }
+            ],
+            "primary_network_interface_id": "eni-0853fd6c2a91c0a85",
+            "private_dns": "ip-10-0-11-240.eu-north-1.compute.internal",
+            "private_dns_name_options": [
+              {
+                "enable_resource_name_dns_a_record": false,
+                "enable_resource_name_dns_aaaa_record": false,
+                "hostname_type": "ip-name"
+              }
+            ],
+            "private_ip": "10.0.11.240",
+            "public_dns": "",
+            "public_ip": "",
+            "region": "eu-north-1",
+            "root_block_device": [
+              {
+                "delete_on_termination": true,
+                "device_name": "/dev/xvda",
+                "encrypted": false,
+                "iops": 3000,
+                "kms_key_id": "",
+                "tags": {
+                  "Environment": "staging",
+                  "ManagedBy": "Terraform",
+                  "Project": "travel-booking"
+                },
+                "tags_all": {
+                  "Environment": "staging",
+                  "ManagedBy": "Terraform",
+                  "Project": "travel-booking"
+                },
+                "throughput": 125,
+                "volume_id": "vol-0c89aebf699a62d98",
+                "volume_size": 8,
+                "volume_type": "gp3"
+              }
+            ],
+            "secondary_network_interface": [],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "source_dest_check": true,
+            "spot_instance_request_id": "",
+            "subnet_id": "subnet-0611da35893d237ca",
+            "tags": {
+              "Name": "travel-booking-staging-ssm-host"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-ssm-host",
+              "Project": "travel-booking"
+            },
+            "tenancy": "default",
+            "timeouts": null,
+            "user_data": null,
+            "user_data_base64": null,
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": [
+              "sg-07c8c69d32a680d1c"
+            ]
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "ami"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "i-053b9dc03958bc5cb",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMCwicmVhZCI6OTAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "aws_iam_instance_profile.ssm_host",
+            "aws_iam_role.ssm_host",
+            "aws_iam_role_policy_attachment.ssm_host_core",
+            "aws_security_group.ssm_host",
+            "aws_subnet.app",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available",
+            "data.aws_ssm_parameter.al2023_ami"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:internet-gateway/igw-08f5e7782ad25c229",
+            "id": "igw-08f5e7782ad25c229",
+            "owner_id": "517849713996",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-igw"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-igw",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "igw-08f5e7782ad25c229",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "access_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:loadbalancer/app/travel-booking-staging-alb/68e1fe63d9851e20",
+            "arn_suffix": "app/travel-booking-staging-alb/68e1fe63d9851e20",
+            "client_keep_alive": 3600,
+            "connection_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "customer_owned_ipv4_pool": "",
+            "desync_mitigation_mode": "defensive",
+            "dns_name": "travel-booking-staging-alb-710467191.eu-north-1.elb.amazonaws.com",
+            "dns_record_client_routing_policy": null,
+            "drop_invalid_header_fields": false,
+            "enable_cross_zone_load_balancing": true,
+            "enable_deletion_protection": false,
+            "enable_http2": true,
+            "enable_prefix_for_ipv6_source_nat": "off",
+            "enable_tls_version_and_cipher_suite_headers": false,
+            "enable_waf_fail_open": false,
+            "enable_xff_client_port": false,
+            "enable_zonal_shift": false,
+            "enforce_security_group_inbound_rules_on_private_link_traffic": "",
+            "health_check_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:loadbalancer/app/travel-booking-staging-alb/68e1fe63d9851e20",
+            "idle_timeout": 60,
+            "internal": false,
+            "ip_address_type": "ipv4",
+            "ipam_pools": [],
+            "load_balancer_type": "application",
+            "minimum_load_balancer_capacity": [],
+            "name": "travel-booking-staging-alb",
+            "name_prefix": "",
+            "preserve_host_header": false,
+            "region": "eu-north-1",
+            "secondary_ips_auto_assigned_per_subnet": null,
+            "security_groups": [
+              "sg-0a49178846c49b104"
+            ],
+            "subnet_mapping": [
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-0f2d63bd55c34debb"
+              },
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-0ff33b7645d2b269b"
+              }
+            ],
+            "subnets": [
+              "subnet-0f2d63bd55c34debb",
+              "subnet-0ff33b7645d2b269b"
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-alb"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-alb",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e",
+            "xff_header_processing_mode": "append",
+            "zone_id": "Z23TAZ6LKFMNIO"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:loadbalancer/app/travel-booking-staging-alb/68e1fe63d9851e20"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6NjAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "http_redirect",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:listener/app/travel-booking-staging-alb/68e1fe63d9851e20/4ef0fff2e0c51258",
+            "certificate_arn": null,
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "jwt_validation": [],
+                "order": 1,
+                "redirect": [
+                  {
+                    "host": "#{host}",
+                    "path": "/#{path}",
+                    "port": "443",
+                    "protocol": "HTTPS",
+                    "query": "#{query}",
+                    "status_code": "HTTP_301"
+                  }
+                ],
+                "target_group_arn": "",
+                "type": "redirect"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:listener/app/travel-booking-staging-alb/68e1fe63d9851e20/4ef0fff2e0c51258",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:loadbalancer/app/travel-booking-staging-alb/68e1fe63d9851e20",
+            "mutual_authentication": [],
+            "port": 80,
+            "protocol": "HTTP",
+            "region": "eu-north-1",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+            "routing_http_request_x_amzn_tls_version_header_name": null,
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "",
+            "tags": null,
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:listener/app/travel-booking-staging-alb/68e1fe63d9851e20/4ef0fff2e0c51258"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "https",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:listener/app/travel-booking-staging-alb/68e1fe63d9851e20/dc1c5bed6e3c29ca",
+            "certificate_arn": "arn:aws:acm:eu-north-1:517849713996:certificate/bb1a1cff-5d18-4ed2-a659-44847623635d",
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "jwt_validation": [],
+                "order": 1,
+                "redirect": [],
+                "target_group_arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1",
+                "type": "forward"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:listener/app/travel-booking-staging-alb/68e1fe63d9851e20/dc1c5bed6e3c29ca",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:loadbalancer/app/travel-booking-staging-alb/68e1fe63d9851e20",
+            "mutual_authentication": [
+              {
+                "advertise_trust_store_ca_names": "",
+                "ignore_client_certificate_expiry": false,
+                "mode": "off",
+                "trust_store_arn": ""
+              }
+            ],
+            "port": 443,
+            "protocol": "HTTPS",
+            "region": "eu-north-1",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": "",
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": "",
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": "",
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": "",
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": "",
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": "",
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": "",
+            "routing_http_request_x_amzn_tls_version_header_name": "",
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+            "tags": {},
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Project": "travel-booking"
+            },
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:listener/app/travel-booking-staging-alb/68e1fe63d9851e20/dc1c5bed6e3c29ca"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1",
+            "arn_suffix": "targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1",
+            "connection_termination": null,
+            "deregistration_delay": "30",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 30,
+                "matcher": "200-399",
+                "path": "/",
+                "port": "traffic-port",
+                "protocol": "HTTP",
+                "timeout": 5,
+                "unhealthy_threshold": 3
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [
+              "arn:aws:elasticloadbalancing:eu-north-1:517849713996:loadbalancer/app/travel-booking-staging-alb/68e1fe63d9851e20"
+            ],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "travel-booking-staging-tg",
+            "name_prefix": "",
+            "port": 8080,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "region": "eu-north-1",
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-tg"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-tg",
+              "Project": "travel-booking"
+            },
+            "target_control_port": 0,
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "ip",
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "arn": "arn:aws:elasticloadbalancing:eu-north-1:517849713996:targetgroup/travel-booking-staging-tg/541c3a0fd9cafcf1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "allocation_id": "eipalloc-0e4e9042e3ed265c5",
+            "association_id": "eipassoc-06499d7acaa2a73be",
+            "auto_provision_zones": null,
+            "auto_scaling_ips": null,
+            "availability_mode": "zonal",
+            "availability_zone_address": [],
+            "connectivity_type": "public",
+            "id": "nat-0189a588573d8698b",
+            "network_interface_id": "eni-07ee5b388fac0bbad",
+            "private_ip": "10.0.1.126",
+            "public_ip": "13.62.246.219",
+            "region": "eu-north-1",
+            "regional_nat_gateway_address": [],
+            "regional_nat_gateway_auto_mode": null,
+            "route_table_id": null,
+            "secondary_allocation_ids": [],
+            "secondary_private_ip_address_count": 0,
+            "secondary_private_ip_addresses": [],
+            "subnet_id": "subnet-0f2d63bd55c34debb",
+            "tags": {
+              "Name": "travel-booking-staging-nat"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-nat",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "nat-0189a588573d8698b",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTgwMDAwMDAwMDAwMCwidXBkYXRlIjo2MDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "app_default",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0f70cc9be9c26e1541080289494",
+            "igw_firewall": [],
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "nat-0189a588573d8698b",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f70cc9be9c26e154",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f70cc9be9c26e154"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "public_default",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "igw-08f5e7782ad25c229",
+            "id": "r-rtb-0f5033716deeed78c1080289494",
+            "igw_firewall": [],
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f5033716deeed78c",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f5033716deeed78c"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.main",
+            "aws_route_table.public",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:route-table/rtb-0f70cc9be9c26e154",
+            "id": "rtb-0f70cc9be9c26e154",
+            "owner_id": "517849713996",
+            "propagating_vgws": [],
+            "region": "eu-north-1",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "nat-0189a588573d8698b",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-app-rt"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-app-rt",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtb-0f70cc9be9c26e154",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "db",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:route-table/rtb-0f91a1ee0c880ffd5",
+            "id": "rtb-0f91a1ee0c880ffd5",
+            "owner_id": "517849713996",
+            "propagating_vgws": [],
+            "region": "eu-north-1",
+            "route": [],
+            "tags": {
+              "Name": "travel-booking-staging-db-rt"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-db-rt",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtb-0f91a1ee0c880ffd5",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:route-table/rtb-0f5033716deeed78c",
+            "id": "rtb-0f5033716deeed78c",
+            "owner_id": "517849713996",
+            "propagating_vgws": [],
+            "region": "eu-north-1",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-08f5e7782ad25c229",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-public-rt"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-public-rt",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtb-0f5033716deeed78c",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-00f5cd60697de71da",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f70cc9be9c26e154",
+            "subnet_id": "subnet-0611da35893d237ca",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtbassoc-00f5cd60697de71da",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.app",
+            "aws_subnet.app",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-002912b29a3126486",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f70cc9be9c26e154",
+            "subnet_id": "subnet-0cab627af1c2cec5e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtbassoc-002912b29a3126486",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.app",
+            "aws_subnet.app",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "db",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-025e1b4db6f2b5485",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f91a1ee0c880ffd5",
+            "subnet_id": "subnet-090aa808a5c25aed1",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtbassoc-025e1b4db6f2b5485",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.db",
+            "aws_subnet.db",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0f57c176ec416bba3",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f91a1ee0c880ffd5",
+            "subnet_id": "subnet-0aad0df5f6d44627e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtbassoc-0f57c176ec416bba3",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.db",
+            "aws_subnet.db",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-033a57b76455e0d69",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f5033716deeed78c",
+            "subnet_id": "subnet-0f2d63bd55c34debb",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtbassoc-033a57b76455e0d69",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.public",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-08db6d90fb06c03c0",
+            "region": "eu-north-1",
+            "route_table_id": "rtb-0f5033716deeed78c",
+            "subnet_id": "subnet-0ff33b7645d2b269b",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "rtbassoc-08db6d90fb06c03c0",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.public",
+            "aws_subnet.public",
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "dataprotection",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::travel-booking-dp-517849713996-f159c6a1",
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "bucket_domain_name": "travel-booking-dp-517849713996-f159c6a1.s3.amazonaws.com",
+            "bucket_namespace": "global",
+            "bucket_prefix": "",
+            "bucket_region": "eu-north-1",
+            "bucket_regional_domain_name": "travel-booking-dp-517849713996-f159c6a1.s3.eu-north-1.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [
+              {
+                "id": "404e901a9c0acfd894c3312fb773ad4f4497bd9d682d0a579f02c7d4a52e8566",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3BAZG2TWCNX0D",
+            "id": "travel-booking-dp-517849713996-f159c6a1",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "eu-north-1",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-dataprotection"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-dataprotection",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": true,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::travel-booking-uploads-517849713996-f159c6a1",
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "bucket_domain_name": "travel-booking-uploads-517849713996-f159c6a1.s3.amazonaws.com",
+            "bucket_namespace": "global",
+            "bucket_prefix": "",
+            "bucket_region": "eu-north-1",
+            "bucket_regional_domain_name": "travel-booking-uploads-517849713996-f159c6a1.s3.eu-north-1.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [
+              {
+                "id": "404e901a9c0acfd894c3312fb773ad4f4497bd9d682d0a579f02c7d4a52e8566",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3BAZG2TWCNX0D",
+            "id": "travel-booking-uploads-517849713996-f159c6a1",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "eu-north-1",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Name": "travel-booking-staging-uploads"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-uploads",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": true,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "dataprotection",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "id": "travel-booking-dp-517849713996-f159c6a1",
+            "ignore_public_acls": true,
+            "region": "eu-north-1",
+            "restrict_public_buckets": true,
+            "skip_destroy": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.dataprotection",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "id": "travel-booking-uploads-517849713996-f159c6a1",
+            "ignore_public_acls": true,
+            "region": "eu-north-1",
+            "restrict_public_buckets": true,
+            "skip_destroy": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.uploads",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "dataprotection",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "expected_bucket_owner": "",
+            "id": "travel-booking-dp-517849713996-f159c6a1",
+            "region": "eu-north-1",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "kms_master_key_id": "",
+                    "sse_algorithm": "AES256"
+                  }
+                ],
+                "blocked_encryption_types": [
+                  "SSE-C"
+                ],
+                "bucket_key_enabled": false
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.dataprotection",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "expected_bucket_owner": "",
+            "id": "travel-booking-uploads-517849713996-f159c6a1",
+            "region": "eu-north-1",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "kms_master_key_id": "",
+                    "sse_algorithm": "AES256"
+                  }
+                ],
+                "blocked_encryption_types": [
+                  "SSE-C"
+                ],
+                "bucket_key_enabled": false
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.uploads",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "dataprotection",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "expected_bucket_owner": "",
+            "id": "travel-booking-dp-517849713996-f159c6a1",
+            "mfa": null,
+            "region": "eu-north-1",
+            "versioning_configuration": [
+              {
+                "mfa_delete": "Disabled",
+                "status": "Enabled"
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-dp-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.dataprotection",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "expected_bucket_owner": "",
+            "id": "travel-booking-uploads-517849713996-f159c6a1",
+            "mfa": null,
+            "region": "eu-north-1",
+            "versioning_configuration": [
+              {
+                "mfa_delete": "Disabled",
+                "status": "Enabled"
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 1,
+          "identity": {
+            "account_id": "517849713996",
+            "bucket": "travel-booking-uploads-517849713996-f159c6a1",
+            "region": "eu-north-1"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.uploads",
+            "data.aws_caller_identity.current",
+            "random_id.suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:security-group/sg-0a49178846c49b104",
+            "description": "Public HTTP and HTTPS ingress to ALB.",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0a49178846c49b104",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "HTTP",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "HTTPS",
+                "from_port": 443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 443
+              }
+            ],
+            "name": "travel-booking-staging-alb-sg",
+            "name_prefix": "",
+            "owner_id": "517849713996",
+            "region": "eu-north-1",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "travel-booking-staging-alb-sg"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-alb-sg",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "sg-0a49178846c49b104",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "db",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:security-group/sg-0913fc6d3f77fd5f2",
+            "description": "SQL Server only from ECS tasks.",
+            "egress": [],
+            "id": "sg-0913fc6d3f77fd5f2",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 1433,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-07c8c69d32a680d1c"
+                ],
+                "self": false,
+                "to_port": 1433
+              },
+              {
+                "cidr_blocks": [],
+                "description": "SQL Server from ECS tasks",
+                "from_port": 1433,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-05c766a08224512d3"
+                ],
+                "self": false,
+                "to_port": 1433
+              }
+            ],
+            "name": "travel-booking-staging-db-sg",
+            "name_prefix": "",
+            "owner_id": "517849713996",
+            "region": "eu-north-1",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "travel-booking-staging-db-sg"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-db-sg",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "sg-0913fc6d3f77fd5f2",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "ecs",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:security-group/sg-05c766a08224512d3",
+            "description": "Only ALB can connect to the application port.",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-05c766a08224512d3",
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "description": "Application from ALB",
+                "from_port": 8080,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-0a49178846c49b104"
+                ],
+                "self": false,
+                "to_port": 8080
+              }
+            ],
+            "name": "travel-booking-staging-ecs-sg",
+            "name_prefix": "",
+            "owner_id": "517849713996",
+            "region": "eu-north-1",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "travel-booking-staging-ecs-sg"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-ecs-sg",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "sg-05c766a08224512d3",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "ssm_host",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:security-group/sg-07c8c69d32a680d1c",
+            "description": "SSM tunnel host to private RDS",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-07c8c69d32a680d1c",
+            "ingress": [],
+            "name": "travel-booking-staging-ssm-host-sg",
+            "name_prefix": "",
+            "owner_id": "517849713996",
+            "region": "eu-north-1",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "travel-booking-staging-ssm-host-sg"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-ssm-host-sg",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "sg-07c8c69d32a680d1c",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "db_from_ecs",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": [],
+            "description": "SQL Server from ECS tasks",
+            "from_port": 1433,
+            "id": "sgrule-1396093242",
+            "ipv6_cidr_blocks": [],
+            "prefix_list_ids": [],
+            "protocol": "tcp",
+            "region": "eu-north-1",
+            "security_group_id": "sg-0913fc6d3f77fd5f2",
+            "security_group_rule_id": "sgr-08fa50705861e1cb6",
+            "self": false,
+            "source_security_group_id": "sg-05c766a08224512d3",
+            "timeouts": null,
+            "to_port": 1433,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "aws_security_group.alb",
+            "aws_security_group.db",
+            "aws_security_group.ecs",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "db_from_ssm",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": null,
+            "description": "SQL Server from SSM tunnel host",
+            "from_port": 1433,
+            "id": "sgrule-2928592625",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "region": "eu-north-1",
+            "security_group_id": "sg-0913fc6d3f77fd5f2",
+            "security_group_rule_id": "sgr-0fe83da1379b16b18",
+            "self": false,
+            "source_security_group_id": "sg-07c8c69d32a680d1c",
+            "timeouts": null,
+            "to_port": 1433,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "aws_security_group.db",
+            "aws_security_group.ssm_host",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:subnet/subnet-0611da35893d237ca",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-north-1a",
+            "availability_zone_id": "eun1-az1",
+            "cidr_block": "10.0.11.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0611da35893d237ca",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "517849713996",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-app-1",
+              "Tier": "private-app"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-app-1",
+              "Project": "travel-booking",
+              "Tier": "private-app"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "subnet-0611da35893d237ca",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:subnet/subnet-0cab627af1c2cec5e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-north-1b",
+            "availability_zone_id": "eun1-az2",
+            "cidr_block": "10.0.12.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0cab627af1c2cec5e",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "517849713996",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-app-2",
+              "Tier": "private-app"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-app-2",
+              "Project": "travel-booking",
+              "Tier": "private-app"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "subnet-0cab627af1c2cec5e",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "db",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:subnet/subnet-090aa808a5c25aed1",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-north-1a",
+            "availability_zone_id": "eun1-az1",
+            "cidr_block": "10.0.21.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-090aa808a5c25aed1",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "517849713996",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-db-1",
+              "Tier": "private-db"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-db-1",
+              "Project": "travel-booking",
+              "Tier": "private-db"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "subnet-090aa808a5c25aed1",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:subnet/subnet-0aad0df5f6d44627e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-north-1b",
+            "availability_zone_id": "eun1-az2",
+            "cidr_block": "10.0.22.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0aad0df5f6d44627e",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "517849713996",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-db-2",
+              "Tier": "private-db"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-db-2",
+              "Project": "travel-booking",
+              "Tier": "private-db"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "subnet-0aad0df5f6d44627e",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:subnet/subnet-0f2d63bd55c34debb",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-north-1a",
+            "availability_zone_id": "eun1-az1",
+            "cidr_block": "10.0.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0f2d63bd55c34debb",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "517849713996",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-public-1",
+              "Tier": "public"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-public-1",
+              "Project": "travel-booking",
+              "Tier": "public"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "subnet-0f2d63bd55c34debb",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        },
+        {
+          "index_key": 1,
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:subnet/subnet-0ff33b7645d2b269b",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-north-1b",
+            "availability_zone_id": "eun1-az2",
+            "cidr_block": "10.0.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0ff33b7645d2b269b",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "517849713996",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-public-2",
+              "Tier": "public"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-public-2",
+              "Project": "travel-booking",
+              "Tier": "public"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "subnet-0ff33b7645d2b269b",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.main",
+            "data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:vpc/vpc-088e6c352f4a2645e",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-03017fc0ca54401d2",
+            "default_route_table_id": "rtb-0cca759b2ea6e381c",
+            "default_security_group_id": "sg-0834f20f99eb71561",
+            "dhcp_options_id": "dopt-0a003cd4baee71101",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-088e6c352f4a2645e",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-0cca759b2ea6e381c",
+            "network_firewall_association": [],
+            "owner_id": "517849713996",
+            "region": "eu-north-1",
+            "tags": {
+              "Name": "travel-booking-staging-vpc"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-vpc",
+              "Project": "travel-booking"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "vpc-088e6c352f4a2645e",
+            "region": "eu-north-1"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_endpoint",
+      "name": "s3",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-north-1:517849713996:vpc-endpoint/vpce-09f53432a197e8ad7",
+            "auto_accept": null,
+            "cidr_blocks": [
+              "52.95.170.0/23",
+              "3.5.216.0/22",
+              "52.95.169.0/24",
+              "16.12.10.0/23",
+              "16.12.9.0/24"
+            ],
+            "dns_entry": [],
+            "dns_options": [
+              {
+                "dns_record_ip_type": "service-defined",
+                "private_dns_only_for_inbound_resolver_endpoint": false,
+                "private_dns_preference": "",
+                "private_dns_specified_domains": []
+              }
+            ],
+            "id": "vpce-09f53432a197e8ad7",
+            "ip_address_type": "ipv4",
+            "network_interface_ids": [],
+            "owner_id": "517849713996",
+            "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}],\"Version\":\"2008-10-17\"}",
+            "prefix_list_id": "pl-c3aa4faa",
+            "private_dns_enabled": false,
+            "region": "eu-north-1",
+            "requester_managed": false,
+            "resource_configuration_arn": "",
+            "route_table_ids": [
+              "rtb-0f70cc9be9c26e154",
+              "rtb-0f91a1ee0c880ffd5"
+            ],
+            "security_group_ids": [],
+            "service_name": "com.amazonaws.eu-north-1.s3",
+            "service_network_arn": "",
+            "service_region": "eu-north-1",
+            "state": "available",
+            "subnet_configuration": [],
+            "subnet_ids": [],
+            "tags": {
+              "Name": "travel-booking-staging-s3-endpoint"
+            },
+            "tags_all": {
+              "Environment": "staging",
+              "ManagedBy": "Terraform",
+              "Name": "travel-booking-staging-s3-endpoint",
+              "Project": "travel-booking"
+            },
+            "timeouts": null,
+            "vpc_endpoint_type": "Gateway",
+            "vpc_id": "vpc-088e6c352f4a2645e"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "517849713996",
+            "id": "vpce-09f53432a197e8ad7",
+            "region": "eu-north-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6NjAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.app",
+            "aws_route_table.db",
+            "aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "random_id",
+      "name": "suffix",
+      "provider": "provider[\"registry.terraform.io/hashicorp/random\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "b64_std": "8VnGoQ==",
+            "b64_url": "8VnGoQ",
+            "byte_length": 4,
+            "dec": "4049192609",
+            "hex": "f159c6a1",
+            "id": "8VnGoQ",
+            "keepers": null,
+            "prefix": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.environment",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.environment",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}
+

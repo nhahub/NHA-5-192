@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Registration Successful";
+}
+
+@section Styles {
+    <style>
+        .success-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+            text-align: center;
+            flex-direction: column;
+        }
+
+            .success-container h1 {
+                color: #28a745;
+                font-size: 3rem;
+                margin-bottom: 20px;
+            }
+
+            .success-container p {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+            }
+
+            .success-container .btn-login {
+                background-color: #006ce4;
+                color: white;
+                padding: 10px 25px;
+                font-weight: 500;
+                border-radius: 5px;
+                text-decoration: none;
+            }
+
+                .success-container .btn-login:hover {
+                    background-color: #0050b3;
+                    color: white;
+                }
+    </style>
+}
+
+<div class="success-container">
+    <h1><i class="bi bi-check-circle-fill"></i> Registration Successful!</h1>
+    <p>Thank you for registering. Please check your email to confirm your account.</p>
+    <a asp-controller="Account" asp-action="Login" class="btn-login">Login Now</a>
+</div>

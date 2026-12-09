@@ -1,0 +1,87 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Room
+@model Response<List<GetRoomVM>>
+
+@{
+    ViewData["Title"] = "My Wishlist";
+}
+
+<div class="container py-5">
+    <h2 class="mb-4"><i class="bi bi-heart-fill text-danger me-2"></i> My Wishlist</h2>
+
+    @if (!Model.result.Any())
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-bookmark display-1"></i>
+            <p class="mt-3 fs-5">Your wishlist is empty.</p>
+            <a asp-controller="Customer" asp-action="GetAllRooms" class="btn btn-primary">Browse Rooms</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var room in Model.result)
+            {
+                <div class="col-xl-4 col-lg-6 col-md-12">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="position-relative">
+                            <img src="@Url.Content("~/assets/img/hotel/" + (room.ImageURL ?? "default-room.jpg"))" class="card-img-top" style="height: 200px; object-fit: cover;" />
+
+                            <div class="bookmark-icon" onclick="toggleWishlist(this, @room.ID)">
+                                <i class="bi bi-bookmark-fill"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@room.Name</h5>
+                            <p class="text-primary fw-bold">$@room.PricePerNight <span class="text-muted small">/ night</span></p>
+                            <a asp-controller="Room" asp-action="Details" asp-route-id="@room.ID" asp-route-idHotel="@room.HotelId" class="btn btn-outline-primary w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .bookmark-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+            .bookmark-icon i {
+                color: #dc3545;
+            }
+        /* Red for wishlist page */
+    </style>
+}
+
+@section Scripts {
+    <script>
+        async function toggleWishlist(element, roomId) {
+            // Logic to remove card from UI immediately on click
+            if(confirm('Remove from wishlist?')) {
+                const response = await fetch(`/Wishlist/Toggle?roomId=${roomId}`, { method: 'POST' });
+                if(response.ok) {
+                    // Remove the column containing the card
+                    element.closest('.col-xl-4').remove();
+
+                    // Optional: Show empty state if no items left
+                    if(document.querySelectorAll('.col-xl-4').length === 0) {
+                        location.reload();
+                    }
+                }
+            }
+        }
+    </script>
+}

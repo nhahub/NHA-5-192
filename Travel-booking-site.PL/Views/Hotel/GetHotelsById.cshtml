@@ -1,0 +1,25 @@
+﻿@model Response<List<GetHotelVM>>
+
+@{
+    ViewData["Title"] = "My Hotels";
+}
+
+<h2 class="mb-4">My Hotels</h2>
+
+@if (Model.IsHaveErrorOrNo)
+{
+    <div class="alert alert-info">
+        You haven't added any hotels yet.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var hotel in Model.result)
+        {
+            <div class="col-xl-6 col-lg-6 col-md-12">
+                @await Html.PartialAsync("_OwnerHotelShowcase", hotel)
+            </div>
+        }
+    </div>
+}

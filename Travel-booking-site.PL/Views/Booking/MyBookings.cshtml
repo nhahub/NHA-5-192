@@ -1,0 +1,280 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Booking
+@using Travel_booking_site_Shared.Enums
+@model Response<List<GetBookingVM>>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">
+        <i class="bi bi-stars text-primary"></i> My Trips
+    </h2>
+</div>
+
+@if (!Model.result.Any())
+{
+    <div class="empty-state text-center">
+        <i class="bi bi-suitcase display-3"></i>
+        <h4 class="mt-3">No trips yet</h4>
+        <p>Start planning your next unforgettable stay</p>
+        <a asp-controller="Hotel" asp-action="Index" class="btn btn-primary btn-lg">
+            Explore Hotels
+        </a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var b in Model.result)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="trip-card h-100 d-flex flex-column">
+
+                    <div class="trip-image">
+                        <img src="~/assets/img/hotel/@(b.ImageURL ?? "default-hotel.jpg")" />
+                        <div class="trip-overlay">
+                            <span class="trip-status
+                                                    @(b.BookingStatus == BookingStatus.Confirmed ? "confirmed" :
+                                                                                                      b.BookingStatus == BookingStatus.Completed ? "completed" : "cancelled")">
+                        @b.BookingStatus
+                    </span>
+                </div>
+            </div>
+
+                    <div class="trip-body flex-grow-1 d-flex flex-column">
+                        <h5 class="fw-bold mb-1">@b.HotelName</h5>
+                        <p class="text-muted small mb-3">@b.RoomName</p>
+
+                        <div class="trip-dates">
+                            <div>
+                                <small>Check-in</small>
+                                <strong>@b.CheckIn?.ToString("dd MMM")</strong>
+                            </div>
+                            <span class="line"></span>
+                            <div>
+                                <small>Check-out</small>
+                                <strong>@b.CheckOut?.ToString("dd MMM")</strong>
+                            </div>
+                        </div>
+
+                        <div class="trip-price mb-3">
+                            <span>Total</span>
+                            <strong>$@b.TotalPrice</strong>
+                        </div>
+
+                        <div class="mt-auto d-grid gap-2">
+                            <a asp-controller="Booking"
+                               asp-action="Details"
+                               asp-route-id="@b.Id"
+                               class="btn btn-outline-primary">
+                                View Details
+                            </a>
+
+                            @* uncomment this and comment the line below for testing *@
+                            @* @if (b.CheckOut < DateTime.Now && b.BookingStatus == BookingStatus.Confirmed) *@
+                    @if (b.BookingStatus == BookingStatus.Confirmed)
+                            {
+                                <button type="button"
+                                        class="btn btn-warning text-dark fw-bold"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#reviewModal"
+                                        data-hotel-id="@b.HotelId"
+                                        data-hotel-name="@b.HotelName">
+                                    <i class="bi bi-star-fill me-1"></i> Rate Hotel
+                                </button>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form asp-controller="Review" asp-action="AddReview" method="post">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Review <span id="reviewHotelName"></span></h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <input type="hidden" name="HotelId" id="reviewHotelId" />
+
+                        <p class="text-muted mb-2">How was your stay?</p>
+
+                        <div class="rating-css mb-4">
+                            <div class="star-icon">
+                                <input type="radio" name="Rating" value="1" id="rating1">
+                                <label for="rating1" class="bi bi-star-fill"></label>
+                                <input type="radio" name="Rating" value="2" id="rating2">
+                                <label for="rating2" class="bi bi-star-fill"></label>
+                                <input type="radio" name="Rating" value="3" id="rating3">
+                                <label for="rating3" class="bi bi-star-fill"></label>
+                                <input type="radio" name="Rating" value="4" id="rating4">
+                                <label for="rating4" class="bi bi-star-fill"></label>
+                                <input type="radio" name="Rating" value="5" id="rating5" checked>
+                                <label for="rating5" class="bi bi-star-fill"></label>
+                            </div>
+                        </div>
+
+                        <div class="form-group text-start">
+                            <label class="form-label fw-bold">Your Review</label>
+                            <textarea name="Comment" class="form-control" rows="4" placeholder="Tell us about your experience..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+@section Scripts {
+    <script>
+        var reviewModal = document.getElementById('reviewModal');
+        reviewModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var hotelId = button.getAttribute('data-hotel-id');
+            var hotelName = button.getAttribute('data-hotel-name');
+
+            document.getElementById('reviewHotelId').value = hotelId;
+            document.getElementById('reviewHotelName').textContent = hotelName;
+        });
+    </script>
+}
+
+@section Styles {
+    <style>
+        /* Card */
+        .trip-card {
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 25px 50px rgba(0,0,0,.08);
+            transition: all .3s ease;
+        }
+
+            .trip-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 40px 70px rgba(0,0,0,.12);
+            }
+
+        /* Image */
+        .trip-image {
+            position: relative;
+            height: 210px;
+        }
+
+            .trip-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        /* Overlay */
+        .trip-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,.7));
+        }
+
+        /* Status */
+        .trip-status {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            padding: 6px 14px;
+            font-size: .75rem;
+            border-radius: 50px;
+            color: #fff;
+            backdrop-filter: blur(6px);
+        }
+
+            .trip-status.confirmed {
+                background: rgba(25,135,84,.85);
+            }
+
+            .trip-status.pending {
+                background: rgba(255,193,7,.9);
+            }
+
+            .trip-status.cancelled {
+                background: rgba(220,53,69,.9);
+            }
+
+        /* Body */
+        .trip-body {
+            padding: 20px;
+        }
+
+        /* Dates timeline */
+        .trip-dates {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+            .trip-dates small {
+                color: #6c757d;
+            }
+
+            .trip-dates strong {
+                display: block;
+                font-size: 1.1rem;
+            }
+
+            .trip-dates .line {
+                width: 40px;
+                height: 2px;
+                background: linear-gradient(to right, #0d6efd, #6f42c1);
+                border-radius: 5px;
+            }
+
+        /* Price */
+        .trip-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 80px 20px;
+            color: #6c757d;
+        }
+
+        .rating-css div {
+            color: #ffe400;
+            font-size: 30px;
+            font-family: sans-serif;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
+            padding: 10px 0;
+        }
+
+        .rating-css input {
+            display: none;
+        }
+
+            .rating-css input + label {
+                font-size: 40px;
+                text-shadow: 1px 1px 0 #8f8420;
+                cursor: pointer;
+            }
+
+            .rating-css input:checked + label ~ label {
+                color: #b4b4b4;
+            }
+
+        .rating-css label:active {
+            transform: scale(0.8);
+            transition: 0.3s all;
+        }
+
+    </style>
+}
+

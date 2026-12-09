@@ -1,0 +1,23 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.env
+
+*.dll
+*.exe
+*.pdb
+# Build outputs
+**/bin/
+**/obj/
+/publish/
+/.vscode/
+/.vs/
+
+# .NET artifacts
+*.dll
+*.exe
+*.pdb
+*.zip

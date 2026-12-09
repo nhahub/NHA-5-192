@@ -1,0 +1,158 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Booking
+@using Travel_booking_site_Shared.Enums
+@model List<GetBookingVM>
+
+@functions {
+    public string GetBookingStatusBadge(BookingStatus? status)
+    {
+        return status switch
+        {
+            // BookingStatus.Pending => "secondary",
+            BookingStatus.Confirmed => "primary",
+            BookingStatus.Completed => "success",
+            BookingStatus.Cancelled => "danger",
+            _ => "light"
+        };
+    }
+
+    public string GetPaymentStatusBadge(PaymentStatus? status)
+    {
+        return status switch
+        {
+            PaymentStatus.Paid => "success",
+            PaymentStatus.Pending => "warning",
+            // PaymentStatus.Failed => "danger",
+            _ => "light"
+        };
+    }
+}
+
+<h2>Manage All Bookings</h2>
+
+@foreach (var hotelGroup in Model.GroupBy(b => b.HotelName))
+{
+    <div class="mb-4">
+        <h4>@hotelGroup.Key</h4>
+        <div class="row">
+            @foreach (var booking in hotelGroup)
+            {
+                <div class="col-md-4">
+                    <div class="card mb-3 shadow-sm">
+                        <img src="@(string.IsNullOrEmpty(booking.ImageURL)
+                                                                                               ? Url.Content("~/assets/img/hotel/default.jpg")
+                                                                                               : Url.Content($"~/assets/img/hotel/{booking.ImageURL}"))"
+                     class="card-img-top"
+                     alt="@booking.RoomName" />
+                <div class="card-body">
+                    <h5 class="card-title">@booking.RoomName</h5>
+                    <p class="card-text">
+                        <strong>Guest:</strong> @booking.UserName <br />
+                        <strong>Check-In:</strong> @booking.CheckIn?.ToString("dd MMM yyyy") <br />
+                        <strong>Check-Out:</strong> @booking.CheckOut?.ToString("dd MMM yyyy") <br />
+                        <strong>Status:</strong>
+                        <span class="badge bg-@(GetBookingStatusBadge(booking.BookingStatus))">
+                            @booking.BookingStatus
+                        </span>
+                        <br />
+                        <strong>Payment:</strong>
+                        <span class="badge bg-@(GetPaymentStatusBadge(booking.PaymentStatus))">
+                            @booking.PaymentStatus
+                        </span>
+                        <br />
+                        <strong>Total:</strong> $@booking.TotalPrice
+                    </p>
+
+                            <div class="d-flex gap-2">
+                        @if (booking.BookingStatus == BookingStatus.Confirmed)
+                                {
+                                    <form asp-action="CancelBooking" asp-route-bookingId="@booking.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-x-circle"></i> Cancel
+                                        </button>
+                                    </form>
+                                }
+
+                                @if (booking.BookingStatus == BookingStatus.Confirmed)
+                                {
+                                    <form asp-action="MarkCompleted" asp-route-bookingId="@booking.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-success btn-sm">
+                                            <i class="bi bi-check-circle"></i> Complete
+                                        </button>
+                                    </form>
+                                }
+
+                                <a asp-action="Details" asp-route-id="@booking.Id" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-eye"></i> Details
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+
+@* @using Travel_booking_site.BLL.ModelVM.Booking
+@using Travel_booking_site_Shared.Enums
+@model List<GetBookingVM>
+
+<h2>All Bookings</h2>
+
+@foreach (var hotelGroup in Model.GroupBy(b => b.HotelName))
+{
+    <div class="mb-4">
+        <h4>@hotelGroup.Key</h4>
+        <div class="row">
+            @foreach (var booking in hotelGroup)
+            {
+                <div class="col-md-4">
+                    <div class="card mb-3 shadow-sm">
+                        <img src="@(string.IsNullOrEmpty(booking.ImageURL)
+                                                                       ? Url.Content("~/assets/img/hotel/default.jpg")
+                                                                       : Url.Content($"~/assets/img/hotel/{booking.ImageURL}"))"
+                     class="card-img-top"
+                     alt="@booking.RoomName" />
+
+                        <div class="card-body">
+                            <h5 class="card-title">@booking.RoomName</h5>
+                            <p class="card-text">
+                                <strong>Check-In:</strong> @booking.CheckIn?.ToString("dd MMM yyyy") <br />
+                                <strong>Check-Out:</strong> @booking.CheckOut?.ToString("dd MMM yyyy") <br />
+                                <strong>Status:</strong> <span class="badge bg-@(GetBookingStatusBadge(booking.BookingStatus))">@booking.BookingStatus</span>
+                            </p>
+
+                    @if (booking.BookingStatus == BookingStatus.Confirmed)
+                            {
+                                <form asp-action="CancelBooking" asp-route-bookingId="@booking.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-x-circle"></i> Cancel
+                                    </button>
+                                </form>
+                            }
+                    @functions {
+                        public string GetBookingStatusBadge(BookingStatus? status)
+                        {
+                            return status switch
+                            {
+                                // BookingStatus.Pending => "secondary",
+                                BookingStatus.Confirmed => "primary",
+                                BookingStatus.Completed => "success",
+                                BookingStatus.Cancelled => "danger",
+                                _ => "light"
+                            };
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+                }
+    </div>
+</div>
+} *@

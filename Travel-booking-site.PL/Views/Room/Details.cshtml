@@ -1,0 +1,349 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Room
+@using Travel_booking_site_Shared.Enums
+@model Response<GetRoomVM>
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- IMAGE -->
+            <div class="col-md-6">
+                <img src="@Url.Content("~/assets/img/hotel/" + (Model.result.ImageURL ?? "default-room.jpg"))"
+                     class="img-fluid rounded shadow-sm w-100"
+                     style="max-height:400px; object-fit:cover;"
+                     alt="@Model.result.Name" />
+            </div>
+
+            <!-- ROOM INFO -->
+            <div class="col-md-6">
+
+                <h2 class="fw-bold">@Model.result.Name</h2>
+
+                <div class="mb-3">
+                    <span class="badge bg-primary">@Model.result.RoomType</span>
+
+                    @if (Model.result.AvailabilityStatus == AvailabilityStatus.Available)
+                    {
+                        <span class="badge bg-success ms-2">Available</span>
+                    }
+                    else if (Model.result.AvailabilityStatus == AvailabilityStatus.Booked)
+                    {
+                        <span class="badge bg-danger ms-2">Booked</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning ms-2">Maintenance</span>
+                    }
+                </div>
+
+                <p><i class="bi bi-people"></i> Capacity: <strong>@Model.result.Capacity</strong></p>
+
+                <p class="fs-4 fw-bold text-primary">
+                    $@Model.result.PricePerNight <small class="text-muted">/ night</small>
+                </p>
+
+                <hr />
+
+                @* CUSTOMER VIEW *@
+                @if (User.IsInRole("Customer"))
+                {
+                    @if (Model.result.AvailabilityStatus == AvailabilityStatus.Available)
+                    {
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i> This room is available for booking!
+                        </div>
+
+                        <form asp-controller="Booking" asp-action="BookRoom" method="post" class="mt-3">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="RoomId" value="@Model.result.ID" />
+                            <input type="hidden" name="HotelId" value="@Model.result.HotelId" />
+                            <input type="hidden" name="TotalPrice" value="@Model.result.PricePerNight" />
+
+                            <div class="mb-3">
+                                <label for="CheckInDate" class="form-label">Check In</label>
+                                <input type="date" name="CheckInDate" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="CheckOutDate" class="form-label">Check Out</label>
+                                <input type="date" name="CheckOutDate" class="form-control" required />
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-calendar-check"></i> Book This Room
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        @if (Model.result.IsYourBooked == true)
+                        {
+                            <div class="alert alert-info">
+
+                                <i class="bi bi-x-circle"></i>This Room Booked From You.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-danger">
+
+                                <i class="bi bi-x-circle"></i> Sorry, this room is not available for booking.
+                            </div>
+                        }
+                       
+                    }
+                }
+
+                @if (User.IsInRole("Owner"))
+                {
+                    <!-- BOOKING INFO -->
+                    @if (Model.result.IsBooked)
+                    {
+                        <div class="alert alert-success">
+                            <h5 class="fw-bold mb-2">
+                                <i class="bi bi-person-check"></i> Currently Booked
+                            </h5>
+
+                            <p class="mb-1">
+                                <strong>Customer:</strong> @Model.result.BookedByName
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Email:</strong> @Model.result.BookedByEmail
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Period:</strong>
+                                @Model.result.CheckIn?.ToString("dd MMM yyyy")
+                                →
+                                @Model.result.CheckOut?.ToString("dd MMM yyyy")
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-danger">
+                            <i class="bi bi-check-circle"></i> No active booking
+                        </div>
+                    }
+                    <!-- OWNER ACTIONS -->
+                    <div class="d-flex gap-2 mt-3">
+
+
+                        <button class="btn btn-outline-warning edit-room-btn"
+                                data-room-id="@Model.result.ID"
+                                data-room-name="@Model.result.Name"
+                                data-room-capacity="@Model.result.Capacity"
+                                data-room-type="@Model.result.RoomType.ToString()"
+                                data-room-price="@Model.result.PricePerNight"
+                                data-room-status="@Model.result.AvailabilityStatus.ToString()"
+                                data-room-image="@Url.Content(Model.result.ImageURL != null ? "~/assets/img/hotel/" + Model.result.ImageURL : "")">
+                            <i class="bi bi-pencil"></i> Edit Room
+                        </button>
+
+
+                        <button class="btn btn-outline-warning"
+                                data-bs-toggle="modal"
+                                data-bs-target="#statusModal"
+                                data-room-id="@Model.result.ID"
+                                data-hotel-id="@Model.result.HotelId"
+                                data-status="@Model.result.AvailabilityStatus.ToString()">
+                            Toggle Status
+                        </button>
+
+                        <a class="btn btn-outline-danger"
+                           data-bs-toggle="modal"
+                           data-bs-target="#deleteModal"
+                           data-room-id="@Model.result.ID"
+                           data-hotel-id="@Model.result.HotelId">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+
+
+                        @* Include the delete modal partial *@
+                        @Html.Partial("ChangeStatus")
+                        @Html.Partial("_DeleteModal")
+                        @Html.Partial("EditRoomModal")
+
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+@if (User.IsInRole("Owner"))
+{
+    @section Scripts {
+
+        <script>
+            let roomId = 0;
+            let hotelId = 0;
+
+            const statusModal = document.getElementById('statusModal');
+            const statusMessage = document.getElementById('statusMessage');
+
+            statusModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+
+                roomId = button.getAttribute('data-room-id');
+                hotelId = button.getAttribute('data-hotel-id');
+                // console.log(roomId)
+                // console.log(hotelId)
+                const currentStatus = button.getAttribute('data-status');
+
+                if (currentStatus === 'Available') {
+                    statusMessage.innerText =
+                        'This room is currently AVAILABLE. Do you want to mark it as BOOKED?';
+                } else {
+                    statusMessage.innerText =
+                        'This room is currently BOOKED. Do you want to mark it as AVAILABLE?';
+                }
+            });
+
+            document.getElementById('confirmStatusBtn')
+                .addEventListener('click', async () => {
+                    // console.log("Hi From confirmStatusBtn")
+                    // console.log("room id", roomId)
+
+                    const response = await fetch(`/Room/ChangeStatus/${roomId}`, {
+                        method: 'POST'
+                    });
+
+                    const result = await response.json();
+
+                    const alertBox = document.getElementById('statusResult');
+                    alertBox.classList.remove('d-none', 'alert-success', 'alert-danger');
+
+                    if (result.success) {
+                        alertBox.classList.add('alert-success');
+                        alertBox.innerText = result.message;
+
+                        setTimeout(() => {
+                            window.location.href =
+                                `/Room/Details/${roomId}?idHotel=${hotelId}`;
+                        }, 1200);
+                    } else {
+                        alertBox.classList.add('alert-danger');
+                        alertBox.innerText = result.message;
+                    }
+                });
+
+            const deleteModal = document.getElementById('deleteModal');
+
+            deleteModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+
+                roomId = button.getAttribute('data-room-id');
+                hotelId = button.getAttribute('data-hotel-id');
+
+                // console.log(roomId);
+                // console.log(hotelId);
+            });
+
+            document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+                const response = await fetch(`/Room/Delete/${roomId}`, {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+
+                const alertBox = document.getElementById('deleteResult');
+                alertBox.classList.remove('d-none', 'alert-success', 'alert-danger');
+
+                if (result.success) {
+                    alertBox.classList.add('alert-success');
+                    alertBox.innerText = result.message;
+
+                    setTimeout(() => {
+                        window.location.href = `/Room/GetRoomsByOwnerId?hotelId=${hotelId}`;
+                    }, 1500);
+                } else {
+                    alertBox.classList.add('alert-danger');
+                    alertBox.innerText = result.message;
+                }
+            });
+            console.log("Hi")
+
+            //////////////////
+             const editRoomModal = new bootstrap.Modal(document.getElementById('editRoomModal'));
+             console.log(editRoomModal)
+            document.querySelectorAll('.edit-room-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Fill modal inputs from data attributes
+                    document.getElementById('editRoomId').value = btn.dataset.roomId;
+                    document.getElementById('editRoomName').value = btn.dataset.roomName || '';
+                    document.getElementById('editRoomCapacity').value = btn.dataset.roomCapacity || '';
+                    document.getElementById('editRoomType').value = btn.dataset.roomType || '';
+                    document.getElementById('editPricePerNight').value = btn.dataset.roomPrice || '';
+                    document.getElementById('editAvailabilityStatus').value = btn.dataset.roomStatus || '';
+
+                    // Show current image if exists
+                    const img = document.getElementById('currentRoomImage');
+                    if (btn.dataset.roomImage) {
+                        img.src = btn.dataset.roomImage;
+                        img.classList.remove('d-none');
+                    } else {
+                        img.classList.add('d-none');
+                    }
+
+                    // Show modal
+                    editRoomModal.show();
+                });
+            });
+
+
+                document.getElementById('editRoomForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const form = e.target;
+                const formData = new FormData(form);
+                const roomId = formData.get('RoomId');
+
+                const alertBox = document.getElementById('editRoomAlert');
+                alertBox.classList.remove('d-none', 'alert-success', 'alert-danger');
+
+                const payload = {
+                    RoomId: roomId,
+                    Name: formData.get('Name'),
+                    Capacity: formData.get('Capacity'),
+                    RoomType: formData.get('RoomType'),
+                    PricePerNight: formData.get('PricePerNight'),
+                    AvailabilityStatus: formData.get('AvailabilityStatus')
+                };
+                try {
+                    const response = await fetch(`/Room/Edit/${roomId}`, {
+                        method: 'POST',
+                        // body: payload
+                            body: formData
+
+                    });
+
+                    if (!response.ok) throw new Error('Network response was not ok');
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        alertBox.classList.add('alert-success');
+                        alertBox.innerText = result.message;
+
+                        // Optional: update table row without reload
+                        // Or reload page after a short delay
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        alertBox.classList.add('alert-danger');
+                        alertBox.innerText = result.message;
+                    }
+                } catch (err) {
+                    alertBox.classList.add('alert-danger');
+                    alertBox.innerText = 'An error occurred: ' + err.message;
+                }
+            });
+
+
+        </script>
+
+
+    }
+
+}

@@ -1,0 +1,118 @@
+﻿@model Response<List<GetHotelVM>>
+
+@{
+    ViewData["Title"] = "Hotels";
+}
+
+<style>
+    .hotel-card {
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+    .hotel-img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .hotel-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #0e2a47;
+    }
+
+    .hotel-city {
+        font-size: 0.9rem;
+        color: #555;
+        font-weight: 500;
+    }
+
+    .hotel-desc {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+    .stars {
+        color: #ffc107;
+        margin-right: 5px;
+    }
+
+    .view-btn {
+        background: #006ce4;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .view-btn:hover {
+            background: #0053b1;
+            color: white;
+        }
+</style>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 fw-bold">Available Hotels</h2>
+
+    <div class="row g-4">
+
+        @foreach (var hotel in Model.result)
+        {
+            <div class="col-md-4">
+                <div class="hotel-card">
+
+                    <img src="~/Files/Hotels/@(string.IsNullOrEmpty(hotel.Image)
+                                                                                    ? "Hotel.png"
+                                                                                    : hotel.Image)"
+                     class="hotel-img"
+                     alt="@hotel.Name" />
+
+                    <div class="p-3">
+
+                        <!-- NAME -->
+                        <div class="hotel-name">@hotel.Name</div>
+
+                        <!-- CITY + ADDRESS -->
+                        <div class="hotel-city">
+                            <i class="bi bi-geo-alt"></i>
+                            @hotel.City — @hotel.Address
+                        </div>
+
+                        <!-- STAR RATING -->
+                        <div class="my-2">
+                        @for (int i = 0; i < hotel.StarRating; i++)
+                            {
+                                <i class="bi bi-star-fill stars"></i>
+                            }
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <p class="hotel-desc">
+                        @(hotel.Description?.Length > 100
+                                                ? hotel.Description.Substring(0, 100) + "..."
+                                                : hotel.Description)
+                    </p>
+
+                        <!-- Button -->
+                        <a asp-action="Details" asp-route-id="@hotel.Id" class="view-btn">
+                            View Details
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+                }
+
+    </div>
+</div>

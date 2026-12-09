@@ -1,0 +1,36 @@
+aws_region   = "eu-north-1"
+project_name = "travel-booking"
+environment  = "staging"
+
+# Create the ECR repository first. Push your actual ASP.NET image.
+# Then set container_image and enable_ecs_service=true.
+container_image    = ""
+enable_ecs_service = false
+desired_count      = 1
+task_cpu           = 512
+task_memory        = 1024
+app_port           = 8080
+health_check_path  = "/health"
+
+# Confirm SQL Server Express meets application needs and is available in-region.
+# SQL Server RDS has licensing costs. Do not assume local Developer edition maps to RDS.
+db_engine                = "sqlserver-ex"
+db_instance_class        = "db.t3.small"
+db_allocated_storage     = 20
+db_username              = "tbadmin"
+db_backup_retention_days = 7
+db_multi_az              = false
+
+# Existing ACM cert ARN in eu-north-1; leave empty for HTTP bootstrap.
+acm_certificate_arn = ""
+domain_name         = ""
+route53_zone_id     = ""
+
+# If Jenkins runs on EC2 in this account, put its existing instance role name here.
+jenkins_iam_role_name = ""
+
+# Add Secrets Manager ARNs after creating the secrets.
+app_secrets = {}
+
+log_retention_days    = 14
+force_destroy_buckets = false

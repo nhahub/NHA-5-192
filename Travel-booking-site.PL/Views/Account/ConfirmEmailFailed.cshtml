@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Email Confirmation Failed";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger text-center">
+        <h4>Email Confirmation Failed</h4>
+        <p>
+            The confirmation link is invalid or has expired.
+        </p>
+        <a asp-controller="Account"
+           asp-action="Login"
+           class="btn btn-primary mt-3">
+            Go to Login
+        </a>
+    </div>
+</div>

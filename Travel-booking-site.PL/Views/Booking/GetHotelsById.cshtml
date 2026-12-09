@@ -1,0 +1,65 @@
+﻿@model Response<List<GetHotelVM>>
+
+@{
+    ViewData["Title"] = "My Hotels";
+}
+
+<h2 class="mb-4">My Booking</h2>
+
+@if (Model.IsHaveErrorOrNo)
+{
+    <div class="alert alert-info">
+        You haven't added any hotels yet.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var hotel in Model.result)
+        {
+            <div class="col-xl-6 col-lg-6 col-md-12">
+
+                <div class="card h-100 shadow-sm hotel-card">
+                    <img src="~/assets/img/hotel/@(hotel.Image ?? "default-hotel.jpg")"
+                         class="card-img-top"
+                         alt="@hotel.Name" />
+
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title">@hotel.Name</h5>
+                            <div>
+                                @for (int i = 0; i < hotel.StarRating; i++)
+                                {
+                                    <i class="bi bi-star-fill text-warning"></i>
+                                }
+                                @for (int i = hotel.StarRating; i < 5; i++)
+                                {
+                                    <i class="bi bi-star text-secondary"></i>
+                                }
+                            </div>
+                        </div>
+
+                        <p class="text-muted mb-1">
+                            <i class="bi bi-geo-alt"></i> @hotel.City, @hotel.Address
+                        </p>
+
+                        <p class="card-text text-truncate">
+                            @hotel.Description
+                        </p>
+
+                        <div class="mt-auto mb-2">
+                            <a asp-controller="Booking"
+                               asp-action="GetBookingsByHotel"
+                               asp-route-hotelId="@hotel.Id"
+                               class="btn btn-primary w-100">
+                                Manage Bookings
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+    </div>
+}

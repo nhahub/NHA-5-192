@@ -1,0 +1,29 @@
+﻿@using Travel_booking_site.BLL.ModelVM.Room
+@model GetRoomVM
+
+<div class="col-xl-4 col-lg-6 col-md-12 room-card-container">
+    <div class="card h-100 border-0 shadow-sm room-card">
+        <div class="position-relative">
+            <img src="~/assets/img/hotel/@(Model.ImageURL ?? "default-room.jpg")"
+                 class="card-img-top" />
+            <span class="badge bg-primary position-absolute top-0 start-0 m-2">
+                @Model.RoomType
+            </span>
+        </div>
+
+        <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-bold mb-1">@Model.Name</h5>
+            <div class="text-muted mb-2"><i class="bi bi-people"></i> Capacity: <strong>@Model.Capacity</strong> Guests</div>
+            <div class="mb-3"><span class="fs-5 fw-bold text-primary">$@Model.PricePerNight</span> <small class="text-muted">/ night</small></div>
+
+            <div class="mt-auto">
+                <a asp-controller="Room"
+                   asp-action="Details"
+                   asp-route-id="@Model.ID"
+                   class="btn btn-primary w-100">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
